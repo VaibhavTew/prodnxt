@@ -11,15 +11,15 @@ const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "ProdNxt Academy — Learn Product. Build with AI.", template: "%s · ProdNxt Academy" },
+  title: { default: "ProdNxt Academy | Product & AI Training Partnerships", template: "%s · ProdNxt Academy" },
   description:
-    "Learn product management and AI tools through live programs and practical projects. Build and compete at the free Prodathon buildathon.",
-  keywords: ["AI buildathon", "student buildathon", "college buildathon", "AI bootcamps", "product management", "ProdNxt Academy", "Prodathon"],
+    "ProdNxt Academy partners with universities and organisations to teach Product Management and AI through live modules, practical labs and applied projects.",
+  keywords: ["university teaching partnerships", "employee upskilling", "AI training", "product management training", "ProdNxt Academy"],
   openGraph: {
     type: "website",
     siteName: "ProdNxt Academy",
-    title: "ProdNxt Academy — Learn Product. Build with AI.",
-    description: "Explore live product management and AI programs, and build with AI at the Prodathon buildathon.",
+    title: "ProdNxt Academy | Product & AI Training Partnerships",
+    description: "Instructor-led Product Management and AI training for university cohorts and employees.",
   },
   twitter: { card: "summary_large_image" },
 };
@@ -31,16 +31,7 @@ export const dynamic = "force-dynamic";
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const content = await getContent();
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Enables scroll-reveal animations only when JS runs; falls back to visible content after 2.5s if hydration stalls. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!d.hasAttribute('data-hydrated'))d.classList.remove('js')},2500);",
-          }}
-        />
-      </head>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] btn-primary btn-sm">
           Skip to content

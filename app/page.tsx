@@ -1,75 +1,102 @@
+import Image from "next/image";
 import Link from "next/link";
-import { getContent } from "@/lib/store";
-import { getProgress } from "@/lib/progress";
-import ProgressBar from "@/components/ProgressBar";
+import CollegeMarquee from "@/components/CollegeMarquee";
 import ModuleTile from "@/components/ModuleTile";
-import Reveal from "@/components/Reveal";
-import { SectionHeading } from "@/components/ui";
-import { CTABand, HowItWorks, SocialProof } from "@/components/sections";
+import { PartnershipCTA, PartnershipProcess } from "@/components/partnerships";
+import { getContent } from "@/lib/store";
 
 export default async function Home() {
-  const [content, progress] = await Promise.all([getContent(), getProgress()]);
-  const workshops = content.workshops.filter((w) => w.published);
-  const prizes = content.hackathon.prizes.slice(0, 2);
+  const { workshops } = await getContent();
+  const programs = workshops.filter((workshop) => workshop.published);
 
   return (
     <>
-      <section className="border-b border-line">
-        <div className="container grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-20">
+      <section className="marketing-hero border-b border-line">
+        <div className="container grid items-center gap-10 pb-14 pt-12 sm:py-16 lg:grid-cols-[1.02fr_1fr] lg:gap-12 lg:py-20">
           <div>
-            <p className="eyebrow">Free AI buildathon · For students</p>
-            <h1 className="h-display mt-6 max-w-2xl">
-              Build with AI.<br /><span className="text-accent">Make it real.</span>
+            <p className="eyebrow">Learning & development partnerships</p>
+            <h1 className="mt-5 max-w-xl font-display text-[clamp(2.625rem,5.3vw,4.65rem)] font-bold leading-[1.04] tracking-[-.06em]">
+              Practical Product <br className="hidden xl:block" />
+              <span className="text-accent">&amp; AI training.</span>
             </h1>
             <p className="lead mt-6 max-w-lg">
-              Turn an idea into a working AI product, solo or with a team. Top entries present to industry judges and compete for prizes.
+              We partner with universities to teach industry-relevant modules and with organisations to upskill their employees.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href="/register" target="_blank" rel="noopener noreferrer" className="btn-primary">Register free <span aria-hidden>↗</span></a>
-              <Link href="/workshops" className="btn-ghost">Explore bootcamps</Link>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/colleges#partner" className="btn-primary">Partner with us</Link>
+              <Link href="/workshops" className="btn-ghost">Explore teaching modules</Link>
             </div>
-            <p className="mt-5 text-sm text-muted">Online · Teams of 1–4 · All experience levels</p>
           </div>
-          <div className="overflow-hidden rounded-3xl border border-line bg-ink-800 shadow-[0_16px_60px_-32px_rgba(30,25,70,.2)]">
-            <div className="bg-accent/[.035] p-6 sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="eyebrow">Prodathon</p>
-                <span className="text-sm text-muted">{content.hackathon.dateLabel}</span>
-              </div>
-              <h2 className="mt-4 text-2xl font-bold sm:text-3xl">{prizes.length > 0 ? "Buildathon prizes" : "Buildathon details"}</h2>
-              {prizes.length > 0 && <dl className="mt-4 divide-y divide-line">
-                {prizes.map((prize) => (
-                  <div key={prize.place} className="flex flex-wrap items-baseline justify-between gap-2 py-3">
-                    <dt className="text-sm text-muted">{prize.place} prize</dt>
-                    <dd className="font-display text-xl font-semibold text-white">{prize.reward.split(" — ")[0]}</dd>
-                  </div>
-                ))}
-              </dl>}
-              <Link href="/buildathon" className="mt-5 inline-block text-sm font-semibold text-accent hover:underline">View event details</Link>
+          <div className="hero-visual">
+            <Image
+              src="/partnerships/live-workshop.webp"
+              alt="Illustration of a facilitator guiding a group through a hands-on workshop"
+              width={1250}
+              height={833}
+              sizes="(min-width: 1024px) 560px, calc(100vw - 40px)"
+              priority
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="hero-caption">
+              <span className="block font-display text-lg font-semibold">Live, instructor-led learning</span>
+              <span className="text-sm text-[#e1dbff]">Case studies, guided labs and applied projects</span>
             </div>
-            {progress && <ProgressBar data={progress} variant="compact" className="border-t border-line p-6 sm:p-8" />}
           </div>
         </div>
       </section>
 
-      <HowItWorks />
+      <CollegeMarquee />
 
-      {workshops.length > 0 && <section className="section border-y border-line bg-ink-900" id="workshops">
+      <section className="section">
         <div className="container">
-          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <SectionHeading eyebrow="Live programs" title="Build skills you can show." sub="Work with instructors and turn what you learn into a project for your portfolio." />
-            <Link href="/workshops" className="shrink-0 text-sm font-semibold text-accent hover:underline">All programs <span aria-hidden>→</span></Link>
-          </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {workshops.map((w, i) => (
-              <Reveal key={w.slug} delay={i * 60}><ModuleTile w={w} currency={content.site.currency} index={i} /></Reveal>
-            ))}
+          <h2 className="marketing-heading">Training for campuses and teams.</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            <article className="audience-card bg-[#eeeaff]">
+              <p className="eyebrow">For colleges & universities</p>
+              <h3 className="mt-4 text-3xl font-bold">Bring applied learning into the classroom.</h3>
+              <p className="mt-4 max-w-md leading-relaxed text-muted">Add live Product and AI modules to your academic calendar, with guided projects, doubt-clearing sessions, résumé workshops and placement preparation.</p>
+              <Link href="/colleges#colleges" className="btn-ghost mt-auto self-start">Campus partnerships</Link>
+            </article>
+            <article className="audience-card bg-[#edf4f7]">
+              <p className="eyebrow">For organisations</p>
+              <h3 className="mt-4 text-3xl font-bold">Help employees apply new skills at work.</h3>
+              <p className="mt-4 max-w-md leading-relaxed text-muted">Build training around your team’s roles and workflows. Employees learn through live instruction, guided practice and a project drawn from their work.</p>
+              <Link href="/colleges#companies" className="btn-ghost mt-auto self-start">Employee training</Link>
+            </article>
           </div>
         </div>
-      </section>}
+      </section>
 
-      <SocialProof content={content} />
-      <CTABand />
+      {programs.length > 0 && (
+        <section className="section border-y border-line bg-ink-800" id="modules">
+          <div className="container">
+            <div className="flex flex-wrap items-end justify-between gap-5">
+              <div>
+                <h2 className="marketing-heading">What we teach.</h2>
+                <p className="lead mt-4 max-w-2xl">Give learners a chance to practise product decisions, build AI workflows and present working prototypes.</p>
+              </div>
+              <Link href="/workshops" className="btn-ghost">View all modules</Link>
+            </div>
+            <div className="mt-9 grid gap-5 md:grid-cols-2">
+              {programs.map((workshop) => <ModuleTile key={workshop.slug} w={workshop} />)}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <PartnershipProcess />
+
+      <section className="border-t border-line bg-[#eeeaff] py-10 sm:py-12">
+        <div className="container flex flex-wrap items-center justify-between gap-6">
+          <div>
+            <h2 className="h-section">Prodathon</h2>
+            <p className="lead mt-3 max-w-2xl">A guided campus buildathon where students go from an idea to an AI prototype and explain how it works.</p>
+          </div>
+          <Link href="/buildathon" className="btn-ghost">See how it works</Link>
+        </div>
+      </section>
+
+      <PartnershipCTA />
     </>
   );
 }

@@ -16,17 +16,111 @@
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold
       transition duration-200 active:scale-[.98] disabled:opacity-60 disabled:cursor-not-allowed;
   }
-  .btn-primary { @apply btn bg-accent text-ink-800 hover:bg-accent-deep; }
-  .btn-ghost { @apply btn border border-white/15 text-white hover:border-white/40 hover:bg-white/5; }
+  .btn-primary { @apply btn bg-accent text-ink-800 shadow-[0_6px_18px_-8px_rgba(91,61,245,.65)] hover:bg-accent-deep; }
+  .btn-ghost { @apply btn border border-white/15 bg-ink-800 text-white hover:border-accent/35 hover:bg-[#f4f0ff] hover:text-accent; }
   .btn-sm { @apply px-4 py-2 text-sm; }
 
-  .eyebrow { @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-accent; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[.12em] text-accent; }
   .h-display { @apply text-[2.75rem] leading-[1.08] tracking-[-.045em] font-bold sm:text-6xl lg:text-[4.5rem]; }
   .h-section { @apply text-2xl font-bold leading-tight sm:text-3xl lg:text-4xl; }
   .lead { @apply text-base text-muted leading-relaxed sm:text-lg; }
 
   .card { @apply rounded-2xl border border-line bg-ink-800; }
   .section { @apply py-14 sm:py-20; }
+
+  .marketing-hero {
+    background: radial-gradient(ellipse at 78% 0%, #eae1ff 0%, transparent 61%), #f8f7fd;
+  }
+
+  .marketing-heading {
+    @apply font-display text-3xl font-bold leading-[1.12] tracking-[-.04em] sm:text-[2.65rem];
+  }
+
+  .hero-visual {
+    @apply relative isolate aspect-[6/5] overflow-hidden rounded-[1.75rem] border border-[#d5c9f1] bg-[#dcd0f8] shadow-[0_20px_45px_-28px_rgba(52,31,114,.5)] sm:aspect-[7/5] lg:aspect-[6/5];
+  }
+
+  .hero-caption {
+    @apply absolute inset-x-3 bottom-3 rounded-2xl border border-[#ded2ff]/25 bg-[#25164d]/90 px-4 py-3 text-[#fff] backdrop-blur-md sm:inset-x-4 sm:bottom-4 sm:px-5;
+  }
+
+  .audience-card {
+    @apply flex flex-col items-start rounded-3xl border border-line p-6 sm:p-8;
+  }
+
+  .audience-card > a {
+    margin-top: auto;
+  }
+
+  .audience-card > p:last-of-type {
+    margin-bottom: 1.75rem;
+  }
+
+  .partnership-cta {
+    background: radial-gradient(ellipse at 100% 0%, #6243b7 0%, transparent 67%), #2b1d5b;
+  }
+
+  .partnership-timeline > li:not(:last-child)::before {
+    @apply absolute left-1/2 top-full h-4 w-0.5 bg-[#baa3ee] content-[''];
+  }
+
+  @screen lg {
+    /* The second row flows right to left to connect directly to the first. */
+    .partnership-timeline > li:nth-child(4) { grid-area: 2 / 3; }
+    .partnership-timeline > li:nth-child(5) { grid-area: 2 / 2; }
+    .partnership-timeline > li:nth-child(6) { grid-area: 2 / 1; }
+
+    .partnership-timeline > li:nth-child(1)::before,
+    .partnership-timeline > li:nth-child(2)::before {
+      @apply left-full top-1/2 h-0.5 w-6;
+    }
+
+    .partnership-timeline > li:nth-child(3)::before {
+      @apply h-6;
+    }
+
+    .partnership-timeline > li:nth-child(4)::before,
+    .partnership-timeline > li:nth-child(5)::before {
+      @apply -left-6 top-1/2 h-0.5 w-6;
+    }
+  }
+
+  .prodathon-hero {
+    background: radial-gradient(ellipse at 85% 0%, #482c66 0%, transparent 70%), #20172f;
+  }
+
+  .partner-tile {
+    --tile-surface: #f6f1ff;
+    --tile-border: #e6dbf7;
+    --tile-icon-bg: #ede2ff;
+    --tile-icon-fg: #56349c;
+    @apply rounded-2xl border p-4 sm:p-5;
+    border-color: var(--tile-border);
+    background: linear-gradient(150deg, var(--tile-surface), #fff 82%);
+    box-shadow: 0 7px 20px -16px rgb(48 31 72 / .4);
+  }
+
+  .partner-tile:nth-child(3),
+  .partner-tile:nth-child(4) {
+    --tile-surface: #f1f8f4;
+    --tile-border: #dceae2;
+    --tile-icon-bg: #e2f1e8;
+    --tile-icon-fg: #286548;
+  }
+
+  .partner-tile:nth-child(5),
+  .partner-tile:nth-child(6) {
+    --tile-surface: #f0f6fc;
+    --tile-border: #dce8f4;
+    --tile-icon-bg: #e4eefb;
+    --tile-icon-fg: #375c89;
+  }
+
+  .partner-tile-icon {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-xl [&>svg]:h-5 [&>svg]:w-5;
+    background-color: var(--tile-icon-bg);
+    color: var(--tile-icon-fg);
+  }
 
   .field { @apply block w-full rounded-xl border border-white/15 bg-ink-800 px-4 py-3 text-white placeholder:text-zinc-500
       transition focus:border-accent focus:outline-none focus:ring-0; }
@@ -37,6 +131,15 @@
   .prose-legal ul { @apply list-disc pl-5 space-y-1.5 my-3; }
   .prose-legal p { @apply my-3; }
   .prose-legal a { @apply text-accent underline underline-offset-2; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .partner-tile { animation: partner-tile-in .42s cubic-bezier(.2,.7,.3,1) both; }
+}
+
+@keyframes partner-tile-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @layer utilities {
@@ -53,23 +156,24 @@
   }
 }
 
-/* Scroll reveal (see components/Reveal.tsx). Content is visible by default; it only starts hidden
-   once the inline script in app/layout.tsx has added `.js`, so no-JS / slow-JS visitors never see a blank page. */
-.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
-.js .reveal.is-visible { opacity: 1; transform: none; }
+.college-window { overflow: hidden; }
+.college-track { @apply flex w-max animate-marquee; }
+.college-window[data-paused="true"] .college-track,
+.college-window:focus-within .college-track { animation-play-state: paused; }
+.college-list { display: flex; gap: .75rem; padding-right: .75rem; }
+.college-tile {
+  @apply flex w-72 items-center gap-3 rounded-xl border border-line bg-ink px-3 py-3;
+}
 
-.testimonial-window { overflow-x: auto; scroll-snap-type: x mandatory; }
-.testimonial-copy { display: none; }
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .testimonial-window:not(:focus-visible) { overflow-x: clip; scroll-snap-type: none; }
-  .testimonial-window:not(:focus-visible) .testimonial-track { @apply animate-marquee; }
-  .testimonial-window:not(:focus-visible) .testimonial-copy { display: flex; }
-  .testimonial-window:hover .testimonial-track { animation-play-state: paused; }
+@media (hover: hover) {
+  .college-window:hover .college-track { animation-play-state: paused; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .college-track { width: auto; animation: none; }
+  .college-motion-button, .college-list-copy { display: none; }
+  .college-list { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); padding-right: 0; }
+  .college-tile { width: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }

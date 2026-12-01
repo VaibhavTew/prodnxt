@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getRecord } from "@/lib/store";
 import { confirmEnrollment } from "@/lib/enrollments";
-import { formatPrice } from "@/lib/format";
 import ZoomDetailsForm from "@/components/ZoomDetailsForm";
 
 export const metadata: Metadata = { title: "Enrollment status", robots: { index: false } };
@@ -39,7 +38,7 @@ export default async function EnrollSuccess({ searchParams }: { searchParams: Pr
           <div className="grid h-16 w-16 place-items-center rounded-full bg-accent text-3xl font-bold text-ink shadow-glow">✓</div>
           <h1 className="mt-6 text-4xl font-bold sm:text-5xl">You&apos;re enrolled, {enr.name.split(" ")[0]}.</h1>
           <p className="lead mt-4">
-            Payment confirmed for <span className="text-white">{enr.workshopTitle}</span> ({formatPrice(enr.amount, enr.currency)}). A confirmation
+            Payment confirmed for <span className="text-white">{enr.workshopTitle}</span>. A confirmation
             email is on its way to <span className="text-white">{enr.email}</span>.
           </p>
           <ol className="mt-8 space-y-4">

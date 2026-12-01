@@ -6,8 +6,7 @@ import { cache } from "react";
 import { defaultContent } from "./defaults";
 import type { Content, Enrollment, Lead } from "./types";
 
-// Google Forms collects buildathon registrations externally. This file only
-// stores editable site content, paid enrollments and contact/sponsor leads.
+// Stores editable site content and records from earlier public forms and checkout.
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(process.cwd(), "data"));
 type Collections = { enrollments: Enrollment; leads: Lead };
 export type CollectionName = keyof Collections;
@@ -49,7 +48,9 @@ export const getContent = cache(async (): Promise<Content> => {
   const saved = await readJson<Partial<Content>>("content.json", {});
   const site = { ...defaultContent.site, ...saved.site };
   if (site.name === "Prodathon") site.name = defaultContent.site.name;
-  if (site.tagline === "Learn AI. Build something real.") site.tagline = defaultContent.site.tagline;
+  if (site.tagline === "Learn AI. Build something real." || site.tagline === "Learn Product. Build with AI.") {
+    site.tagline = defaultContent.site.tagline;
+  }
   const event = saved.hackathon;
   const hackathon = event ? {
     dateLabel: buildathonWording(event.dateLabel),

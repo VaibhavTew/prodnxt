@@ -5,7 +5,7 @@ import type { Content } from "./types";
 export const defaultContent: Content = {
   site: {
     name: "ProdNxt Academy",
-    tagline: "Learn Product. Build with AI.",
+    tagline: "Practical Product Management and AI training for universities and organisations.",
     email: "hello@prodathon.com",
     phone: "",
     location: "Online · India",
@@ -55,16 +55,15 @@ export const defaultContent: Content = {
   workshops: [
     {
       slug: "product-management-fellowship",
-      title: "Product Management Fellowship",
-      tagline: "Build your product skills and portfolio in 16 weeks.",
+      title: "Product Management",
+      tagline: "Practise product discovery, prioritisation and delivery through real case studies.",
       description:
-        "Learn research, prioritisation, product specs, analytics, and AI workflows through live classes. Apply each week to real product cases and graduate with a portfolio.",
-      price: 39999,
+        "Teach learners how to research a customer problem, translate it into requirements and use data to make product decisions. The module combines live classes, practical exercises and a final project.",
       tag: "Flagship",
       image: "/programs/product-management-banner.jpg",
       curriculumUnit: "Week",
       duration: "16 weeks · 100+ hours of live classes",
-      schedule: "Weekend classes and a weekday session. Cohort dates to be announced.",
+      schedule: "Session timing is agreed with the partner.",
       level: "Early-career · 14–15 hrs/week",
       learn: [
         "Turn business goals into product outcomes and clear problem statements",
@@ -75,11 +74,11 @@ export const defaultContent: Content = {
         "Use AI tools to speed up research, specs and prototyping",
       ],
       forWho: [
-        "Early-career professionals with up to ~3 years of experience",
-        "Business analysts, engineers, designers and marketers moving into product",
-        "Fresh graduates aiming for an associate PM role",
+        "MBA and university cohorts learning how products are developed",
+        "Early-career product, business analysis and operations teams",
+        "Engineers, designers and marketers working with product teams",
       ],
-      project: "A portfolio of product case studies plus a graduation project you can present in interviews",
+      project: "A product case study and capstone that takes a problem from discovery to a proposed roadmap.",
       tools: ["Figma", "JIRA", "SQL", "Notion", "Google Analytics", "ChatGPT", "Cursor"],
       highlights: [
         { value: "16", label: "weeks" },
@@ -115,13 +114,12 @@ export const defaultContent: Content = {
     },
     {
       slug: "ai-tools-builder-bootcamp",
-      title: "AI Tools & Builder Bootcamp",
-      tagline: "Master AI tools. Build agents. Ship your own prototype.",
-      description: "One complete module bringing together Claude, AI-assisted coding, agent building, MCP integrations, and idea-to-POC development. Start with everyday AI workflows, then build and demo a working AI-powered prototype across eight guided live sessions.",
-      price: 29999,
+      title: "Applied AI & Prototyping",
+      tagline: "Use AI in everyday workflows, then build and test a working prototype.",
+      description: "Teach practical AI skills through guided sessions on prompting, AI-assisted coding, agents and integrations. Learners start with familiar tasks, then build and demonstrate a working proof of concept.",
       image: "/programs/ai-tools-banner.jpg",
       duration: "4 weeks · 8 live sessions · 20 hours",
-      schedule: "Two 2.5-hour live sessions per week. Cohort dates to be announced.",
+      schedule: "Session timing is agreed with the partner.",
       level: "Beginner to intermediate",
       curriculumUnit: "Session",
       learn: [
@@ -133,9 +131,9 @@ export const defaultContent: Content = {
         "Evaluate AI outputs and debug your workflows with real inputs",
       ],
       forWho: [
-        "Students and professionals who want practical AI skills",
-        "Product managers and founders testing a new idea",
-        "Developers exploring AI-assisted coding, agents, and integrations; basic coding helps in the builder sessions",
+        "University cohorts learning to apply AI to projects",
+        "Business and product teams testing AI workflows",
+        "Technical teams exploring AI-assisted coding and integrations",
       ],
       project: "An AI-powered proof of concept with an agent and a connected tool or data source, ready to demo",
       tools: ["Claude", "Claude Code", "Cursor", "MCP", "Python or JavaScript", "Streamlit", "GitHub"],

@@ -1,162 +1,105 @@
 import type { Metadata } from "next";
-import { getContent } from "@/lib/store";
-import { getProgress } from "@/lib/progress";
-import ProgressBar from "@/components/ProgressBar";
-import Reveal from "@/components/Reveal";
-import SectionNav from "@/components/SectionNav";
-import { Check, FAQ, NudgeBox, PageHero, SectionHeading } from "@/components/ui";
+import Image from "next/image";
+import Link from "next/link";
+import { PartnershipCTA } from "@/components/partnerships";
+import ProdathonChallenges from "@/components/ProdathonChallenges";
 
 export const metadata: Metadata = {
-  title: "Prodathon — Free AI Buildathon for Students",
-  description: "Format, eligibility, prizes, rules and FAQ for the Prodathon AI buildathon. Registration is free.",
+  title: "Prodathon",
+  description: "A guided campus AI buildathon where students practise product discovery, test AI prototypes, present a demo and document their work for a portfolio.",
 };
 
-const SECTIONS = [
-  { id: "register", label: "Register", href: "/register" },
-  { id: "format", label: "Format" },
-  { id: "prizes", label: "Prizes" },
-  { id: "rules", label: "Eligibility & rules" },
-  { id: "faq", label: "FAQ" },
+const outcomes = [
+  { title: "Product discovery", body: "Identify who has the problem, compare possible solutions and write a brief with a clear goal." },
+  { title: "Practical AI skills", body: "Choose an AI tool for the task, refine instructions and review where its answers need a human check." },
+  { title: "Team collaboration", body: "Divide work across research, building and testing, then bring it together in one demo." },
+  { title: "Prototype testing", body: "Try the prototype on example inputs, record what breaks and improve the parts that matter most." },
+  { title: "Demo & feedback", body: "Explain the problem, show the prototype in action and use instructor feedback to plan what to improve." },
+  { title: "A portfolio project", body: "Document the brief, prototype and what changed during testing so students can discuss their work in interviews." },
 ];
 
-// Clears the sticky site header (64/72px) + section nav (~52px) when jumping to an anchor.
-const ANCHOR = "scroll-mt-32 sm:scroll-mt-36";
+const stages = [
+  { title: "Define the challenge", body: "Teams agree on who they’re building for, narrow the scope and decide what a useful first version should do." },
+  { title: "Build and test", body: "Students turn the brief into a working proof of concept, try it on sample cases and get guidance when they’re stuck." },
+  { title: "Demo and reflect", body: "Teams present what they built, explain what testing revealed and choose the next improvement." },
+];
 
-export default async function BuildathonPage() {
-  const [content, progress] = await Promise.all([getContent(), getProgress()]);
-  const h = content.hackathon;
-  // "₹2,00,000 — Grand prize" → "₹2,00,000" for the hero fact strip.
-  const topPrize = h.prizes[0]?.reward.split(" — ")[0];
-
-  const facts = [
-    { label: "Date", value: h.dateLabel },
-    ...(topPrize ? [{ label: "Top prize", value: topPrize }] : []),
-    { label: "Entry", value: "Free" },
-    { label: "Open to", value: "Any college student" },
-  ];
-
+export default function BuildathonPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Prodathon · AI Buildathon"
-        title={<>Build. Demo. <span className="text-accent">Compete.</span></>}
-        sub="A free, online AI buildathon for college students. Themes announced at kickoff. Join solo or in a team of up to four."
-      >
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="/register" target="_blank" rel="noopener noreferrer" className="btn-primary">Register free</a>
-          <a href="#prizes" className="btn-ghost py-4 text-base">See the prizes</a>
-        </div>
-        <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
-          {facts.map((f) => (
-            <div key={f.label} className="bg-ink-800 px-4 py-3">
-              <dt className="text-xs uppercase tracking-[.16em] text-zinc-500">{f.label}</dt>
-              <dd className="mt-1 font-display font-semibold text-white">{f.value}</dd>
+      <section className="prodathon-hero">
+        <div className="container grid items-center gap-8 py-12 sm:gap-12 sm:py-16 lg:grid-cols-[1fr_1.1fr] lg:py-20">
+          <div>
+            <p className="eyebrow text-[#d5c4ff]">Campus AI buildathon</p>
+            <h1 className="h-display mt-4 text-[#fff]">
+              Prodathon<span className="block text-[#d5c4ff]">Build, test, demo.</span>
+            </h1>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#eee5ff]">
+              A guided sprint for colleges and universities. Student teams solve a problem, test an AI prototype and explain their decisions in a live demo.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/colleges#partner" className="btn bg-[#eee5ff] text-[#271943] hover:bg-[#fff]">Bring Prodathon to campus</Link>
+              <a href="#student-outcomes" className="btn border border-[#a18abf] text-[#fff] hover:bg-[#35264b]">See student outcomes</a>
             </div>
-          ))}
-        </dl>
-      </PageHero>
-
-      <SectionNav items={SECTIONS} />
-
-      {/* Registration opens the Google Form; progress is maintained manually. */}
-      <section className={`section ${ANCHOR}`} id="register">
-        <div className="container grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-x-16">
-          <div className="lg:col-start-1 lg:row-start-1">
-            <SectionHeading eyebrow="Free registration" title="Join the buildathon." sub="We'll email you the dates, themes, and full rulebook." />
           </div>
-          <Reveal delay={100} className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
-            <div className="card p-6 sm:p-8">
-              <h2 className="text-xl font-semibold">Register for Prodathon</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted">Complete your free registration on Google Forms. Join solo or with your team.</p>
-              <a href="/register" target="_blank" rel="noopener noreferrer" className="btn-primary mt-6 w-full">Open registration form <span aria-hidden>&#8599;</span></a>
-            </div>
-          </Reveal>
-          {progress && <Reveal className="lg:col-start-1 lg:row-start-2"><ProgressBar data={progress} /></Reveal>}
+          <Image
+            src="/partnerships/prodathon-student-team.webp"
+            alt="Illustration of three students collaborating on a laptop in a campus lab"
+            width={1248}
+            height={832}
+            sizes="(min-width: 1024px) 580px, calc(100vw - 40px)"
+            priority
+            className="aspect-[3/2] w-full rounded-[1.75rem] border border-[#6f5689] object-cover shadow-2xl"
+          />
         </div>
       </section>
 
-      {/* Format */}
-      <section className={`section border-t border-line ${ANCHOR}`} id="format">
+      <section className="section" id="student-outcomes" aria-labelledby="student-outcomes-title">
         <div className="container">
-          <SectionHeading eyebrow="Format" title="How the buildathon runs" />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {h.format.map((f, i) => (
-              <Reveal key={f.title} delay={i * 80}>
-                <div className="card h-full p-6">
-                  <span className="font-display text-sm font-bold text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-3 text-xl font-bold">{f.title}</h3>
-                  <p className="mt-2 text-zinc-400">{f.body}</p>
-                </div>
-              </Reveal>
+          <h2 id="student-outcomes-title" className="marketing-heading">What students take away</h2>
+          <p className="lead mt-3 max-w-2xl">Teams leave with a prototype, a demo, and a record of how they made and tested their decisions.</p>
+          <div className="mt-7 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+            {outcomes.map((outcome) => (
+              <article key={outcome.title} className="rounded-2xl border border-[#e1d8ee] bg-ink-800 p-5 shadow-[0_8px_20px_-18px_rgba(48,24,90,.45)] sm:p-6">
+                <h3 className="border-l-2 border-[#8a61ee] pl-3 text-xl font-bold">{outcome.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{outcome.body}</p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Prizes — full width so the headline prize gets room */}
-      <section className={`section border-t border-line bg-ink-900 ${ANCHOR}`} id="prizes">
-        <div className="container">
-          <SectionHeading eyebrow="Prizes" title="Build something worth showing." />
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {h.prizes.map((p, i) => (
-              <Reveal key={p.place} delay={i * 60}>
-                <div
-                  className={`flex h-full flex-col rounded-3xl border p-6 sm:p-7 ${
-                    i === 0 ? "border-accent/50 bg-accent/[.07] shadow-glow" : "border-line bg-ink-800/70"
-                  }`}
-                >
-                  <span
-                    className={`grid h-12 w-12 place-items-center rounded-2xl font-display text-base font-bold ${
-                      i === 0 ? "bg-accent text-ink-800" : "bg-white/5 text-white"
-                    }`}
-                  >
-                    {p.place}
-                  </span>
-                  <p className={`mt-5 font-display font-bold text-white ${i === 0 ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"}`}>{p.reward}</p>
-                  {p.note && <p className="mt-2 text-zinc-400">{p.note}</p>}
+      <ProdathonChallenges />
+
+      <section className="section border-b border-line bg-ink-800" aria-labelledby="prodathon-process-title">
+        <div className="container grid gap-8 lg:grid-cols-[.75fr_1.25fr] lg:gap-14">
+          <div>
+            <h2 id="prodathon-process-title" className="marketing-heading">How the sprint works</h2>
+          </div>
+          <ol className="grid gap-4">
+            {stages.map((stage, index) => (
+              <li key={stage.title} className="grid grid-cols-[2.25rem_1fr] items-start gap-4 rounded-2xl border border-line bg-ink p-5 sm:p-6">
+                <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#eee7ff] font-display text-lg font-bold text-accent-deep" aria-hidden>{index + 1}</span>
+                <div>
+                  <h3 className="text-xl font-bold">{stage.title}</h3>
+                  <p className="mt-1.5 leading-relaxed text-muted">{stage.body}</p>
                 </div>
-              </Reveal>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* Eligibility + rules side by side */}
-      <section className={`section border-t border-line ${ANCHOR}`} id="rules">
-        <div className="container grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-          <div>
-            <SectionHeading eyebrow="Who can participate" title="Eligibility" />
-            <Reveal><ul className="mt-8 space-y-3 text-lg text-zinc-300">{h.eligibility.map((e) => <Check key={e}>{e}</Check>)}</ul></Reveal>
+      <section className="border-b border-line bg-[#eeeaff] py-10 sm:py-12">
+        <div className="container flex flex-wrap items-center justify-between gap-5">
+          <div className="max-w-2xl">
+            <h2 className="h-section">Use Prodathon as a course capstone</h2>
+            <p className="lead mt-3">Pair the sprint with Product Management or Applied AI teaching so students can use what they learned in class on a problem their team chooses.</p>
           </div>
-          <div>
-            <SectionHeading eyebrow="Rules" title="Fair play" />
-            <Reveal>
-              <ol className="mt-8 divide-y divide-line rounded-3xl border border-line bg-ink-800/60">
-                {h.rules.map((r, i) => (
-                  <li key={i} className="flex gap-4 p-5 text-zinc-300">
-                    <span className="font-display font-bold text-accent">{String(i + 1).padStart(2, "0")}</span>
-                    {r}
-                  </li>
-                ))}
-              </ol>
-            </Reveal>
-          </div>
+          <Link href="/workshops" className="btn-ghost">Explore teaching modules</Link>
         </div>
       </section>
-
-      {/* FAQ — heading + CTAs stay pinned beside the questions on desktop */}
-      <section className={`section border-t border-line bg-ink-900 ${ANCHOR}`} id="faq">
-        <div className="container grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-          <div className="lg:sticky lg:top-40 lg:self-start">
-            <SectionHeading eyebrow="FAQ" title="Questions, answered" />
-            <a href="/register" target="_blank" rel="noopener noreferrer" className="btn-primary mt-8">Register free</a>
-          </div>
-          <Reveal><FAQ items={h.faq} /></Reveal>
-        </div>
-        <div className="container mt-12">
-          <NudgeBox title="Prepare with a live bootcamp." body="Optional, paid training in practical AI tools. Bootcamp enrollment does not affect judging." />
-        </div>
-      </section>
+      <PartnershipCTA title="Plan a Prodathon for your campus." />
     </>
   );
 }

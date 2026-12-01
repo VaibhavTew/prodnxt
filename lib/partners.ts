@@ -1,10 +1,8 @@
-﻿// Offerings on the Partner with us page. Pricing is discussed directly with the team.
 export type Audience = "college" | "company";
 export type PartnerOffering = {
   id: string;
   title: string;
   description: string;
-  points: string[];
 };
 export type AudienceInfo = {
   label: string;
@@ -15,58 +13,56 @@ export type AudienceInfo = {
 
 export const AUDIENCES: Record<Audience, AudienceInfo> = {
   college: {
-    label: "Colleges",
-    title: "Bring AI learning to your campus.",
-    description: "Choose a way for students to get hands-on with AI, from their first lab exercise to presenting a project at demo day.",
+    label: "Colleges & universities",
+    title: "Help students put their skills to work.",
+    description: "Complement your curriculum with live Product Management and AI teaching, academic support and preparation for campus placements.",
     offerings: [
       {
         id: "future-ready-skills",
-        title: "Build Future-Ready Skills",
-        description: "Equip students with in-demand Product Management and AI capabilities that bridge the gap between classroom learning and industry expectations.",
-        points: [
-          "Hands-on Product Management and AI workshops",
-          "Generative AI, AI agents and modern productivity tools",
-          "Practical industry use cases and experiential learning",
-        ],
+        title: "Product & AI teaching modules",
+        description: "Teach product discovery, analytics and applied AI through guided labs that fit your academic calendar.",
       },
       {
         id: "product-development",
-        title: "Turn Ideas into Real Products",
-        description: "Give students a chance to solve real problems, build working products and present what they make.",
-        points: [
-          "AI-powered product development bootcamps",
-          "Prodathon Buildathon and campus innovation challenges",
-          "From problem discovery to working MVPs",
-        ],
+        title: "Capstones and buildathons",
+        description: "Take student teams from a real problem to a working prototype, with instructor feedback at demo time.",
       },
       {
         id: "placement-readiness",
-        title: "Accelerate Career & Placement Readiness",
-        description: "Give students a competitive edge in placements through practical skills, industry-relevant projects and stronger professional portfolios.",
-        points: [
-          "Job-oriented learning and industry exposure",
-          "Portfolio-worthy AI and Product Management projects",
-          "Real-world case studies and problem-solving skills",
-        ],
+        title: "Placement preparation",
+        description: "Support your placement team with mock interviews, feedback and Product and AI case practice.",
+      },
+      {
+        id: "resume-training",
+        title: "Résumé & portfolio training",
+        description: "Help students tailor résumés to target roles and show their work through reviewed portfolio projects.",
+      },
+      {
+        id: "doubt-clearing",
+        title: "Live doubt-clearing sessions",
+        description: "Get help with difficult topics and assignments through live Q&A and guided debugging.",
+      },
+      {
+        id: "ai-news",
+        title: "AI news & tool briefings",
+        description: "Follow key AI developments and see how new tools apply to coursework and workplace tasks.",
       },
     ],
   },
   company: {
-    label: "Companies & startups",
-    title: "Build skills. Strengthen your AI.",
-    description: "Two focused services to help your team adopt AI and improve how it works.",
+    label: "Organisations",
+    title: "Give employees room to practise new skills.",
+    description: "Plan training with your learning and development team around the roles, tools and problems employees encounter at work.",
     offerings: [
       {
         id: "ai-training",
-        title: "AI training bootcamps",
-        description: "Help your team apply AI to everyday work through live, hands-on training.",
-        points: ["AI tools & workflows", "Agents, MCP & rapid prototypes", "Projects built around your use cases"],
+        title: "Applied AI training",
+        description: "Practise role-specific prompting, workflows and AI prototyping in guided labs based on your team’s work.",
       },
       {
-        id: "ai-auditing",
-        title: "AI auditing",
-        description: "Review your AI systems and workflows to identify gaps and opportunities for improvement.",
-        points: ["Use-case & readiness review", "Quality, reliability & data practices", "Risks & prioritised recommendations"],
+        id: "product-training",
+        title: "Product management training",
+        description: "Give teams a shared approach to customer research, roadmaps, product metrics and experimentation.",
       },
     ],
   },

@@ -1,14 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AUDIENCES, type Audience, type PartnerOffering } from "@/lib/partners";
+import { AUDIENCES, type Audience } from "@/lib/partners";
+import type { Workshop } from "@/lib/types";
+
+type ModuleSummary = Pick<Workshop, "slug" | "title" | "duration" | "learn">;
 
 const ORDER: Audience[] = ["college", "company"];
 
 const offeringIcons: Record<string, React.ReactNode> = {
-  "future-ready-skills": <><path d="M8 21h8m-4-5v5M7 3h10v7a5 5 0 0 1-10 0V3Z" /><path d="M7 5H4v2a4 4 0 0 0 3 4m10-6h3v2a4 4 0 0 1-3 4" /></>,
-  "placement-readiness": <><path d="M12 6a8 8 0 0 0-9-2v14a8 8 0 0 1 9 2 8 8 0 0 1 9-2V4a8 8 0 0 0-9 2Zm0 0v14" /><path d="M6 8h2m8 0h2m-12 4h2m8 0h2" /></>,
-  "ai-auditing": <><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z" /><path d="m8.5 12 2.5 2.5 4.5-5" /></>,
+  "future-ready-skills": <><path d="M12 6a8 8 0 0 0-9-2v14a8 8 0 0 1 9 2 8 8 0 0 1 9-2V4a8 8 0 0 0-9 2Zm0 0v14" /><path d="M6 8h2m8 0h2m-12 4h2m8 0h2" /></>,
+  "product-development": <><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8m-4-4v4m-4-8 3-3-3-3m6 6h3" /></>,
+  "placement-readiness": <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12a21 21 0 0 0 18 0m-9 0v3" /></>,
+  "resume-training": <><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v7h7M8 14h8m-8 3h5" /></>,
+  "doubt-clearing": <><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5h-2L5 21v-4a7.5 7.5 0 1 1 15-5.5Z" /><path d="M10 9.5a2 2 0 1 1 3.1 1.7c-.7.4-1.1.7-1.1 1.6m0 2.6h.01" /></>,
+  "ai-news": <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 8h8m-8 4h3m-3 4h3m3-2h2m-1-1v2" /></>,
+  "product-training": <><path d="M4 7h16M4 17h16M8 4v6m8 4v6" /><circle cx="8" cy="7" r="2" fill="currentColor" /><circle cx="16" cy="17" r="2" fill="currentColor" /></>,
 };
 
 function OfferingIcon({ id }: { id: string }) {
@@ -19,12 +27,16 @@ function OfferingIcon({ id }: { id: string }) {
   );
 }
 
-export default function PartnerExplorer({ email, partnerColleges }: { email: string; partnerColleges: string[] }) {
+export default function PartnerExplorer({ email, partnerColleges, modules }: {
+  email: string;
+  partnerColleges: string[];
+  modules: ModuleSummary[];
+}) {
   const [audience, setAudience] = useState<Audience>("college");
   const [offeringId, setOfferingId] = useState("");
-  const formRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
   const info = AUDIENCES[audience];
+  const isCollege = audience === "college";
 
   useEffect(() => {
     const syncAudience = () => {
@@ -39,85 +51,117 @@ export default function PartnerExplorer({ email, partnerColleges }: { email: str
     return () => window.removeEventListener("hashchange", syncAudience);
   }, []);
 
-  function chooseAudience(value: Audience) {
+  function chooseAudience(value: Audience, updateHash = true) {
     setAudience(value);
     setOfferingId("");
-    window.history.replaceState(window.history.state, "", value === "company" ? "#companies" : "#colleges");
-  }
-
-  function discuss(type: Audience, offering: PartnerOffering) {
-    setAudience(type);
-    setOfferingId(offering.id);
-    formRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    if (updateHash) window.history.replaceState(window.history.state, "", value === "company" ? "#companies" : "#colleges");
   }
 
   return (
     <>
-          <section className="section border-b border-line">
-            <div className="container">
-              <div className="relative scroll-mt-24">
-                <span id="colleges" className="absolute top-0 scroll-mt-24" aria-hidden />
-                <span id="companies" className="absolute top-0 scroll-mt-24" aria-hidden />
-                <div ref={tabsRef} role="tablist" aria-label="Partnership audience" className="mb-8 grid w-full max-w-xl grid-cols-2 gap-1 rounded-2xl border border-line bg-ink-900 p-1">
-                  {ORDER.map((type) => (
-                    <button key={type} type="button" id={`audience-${type}`} role="tab" aria-selected={audience === type} aria-controls="partner-offerings" tabIndex={audience === type ? 0 : -1}
-                      onClick={() => chooseAudience(type)}
-                      onKeyDown={(event) => {
-                        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-                        event.preventDefault();
-                        const next = event.key === "Home" ? "college" : event.key === "End" ? "company" : audience === "college" ? "company" : "college";
-                        chooseAudience(next);
-                        tabsRef.current?.querySelector<HTMLButtonElement>(`#audience-${next}`)?.focus();
-                      }}
-                      className={`min-h-12 rounded-xl px-3 py-3 text-sm font-semibold transition ${audience === type ? "bg-ink-800 text-accent shadow-sm" : "text-muted hover:text-white"}`}>
-                      {AUDIENCES[type].label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div id="partner-offerings" role="tabpanel" aria-labelledby={`audience-${audience}`} tabIndex={0}>
-              <div className="max-w-2xl">
-                <p className="eyebrow">For {info.label.toLowerCase()}</p>
-                <h2 className="h-section mt-3">{info.title}</h2>
-                <p className="mt-4 leading-relaxed text-muted">{info.description}</p>
-              </div>
-              <div className={`mt-8 grid gap-5 ${audience === "company" ? "md:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
-                {info.offerings.map((offering, index) => (
-                  <article key={offering.id} className="card flex h-full flex-col p-6 sm:p-7">
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent/[.07] text-accent"><OfferingIcon id={offering.id} /></span>
-                      {audience === "company" && <span className="font-display text-xs text-muted">0{index + 1}</span>}
-                    </div>
-                    <h3 className="mt-5 text-xl font-semibold sm:text-2xl">{offering.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">{offering.description}</p>
-                    <ul className="mb-6 mt-5 space-y-2.5">
-                      {offering.points.map((point) => <li key={point} className="flex gap-2.5 text-sm text-zinc-300"><span className="text-accent" aria-hidden>✓</span>{point}</li>)}
-                    </ul>
-                    {audience === "company" && (
-                      <button type="button" onClick={() => discuss(audience, offering)} className="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-accent hover:underline">
-                        Let&apos;s talk <span aria-hidden>→</span><span className="sr-only"> about {offering.title}</span>
-                      </button>
-                    )}
-                  </article>
-                ))}
-              </div>
-              </div>
+      <section className="border-b border-line bg-ink-800 py-10 sm:py-14">
+        <div className="container">
+          <div className="relative">
+            <span id="colleges" className="absolute top-0" aria-hidden />
+            <span id="companies" className="absolute top-0" aria-hidden />
+            <div ref={tabsRef} role="tablist" aria-label="Partnership audience" className="grid w-full max-w-xl grid-cols-2 gap-1.5 rounded-2xl border border-line bg-ink p-1.5">
+              {ORDER.map((type) => (
+                <button
+                  key={type}
+                  type="button"
+                  id={"audience-" + type}
+                  role="tab"
+                  aria-selected={audience === type}
+                  aria-controls="partner-offerings"
+                  tabIndex={audience === type ? 0 : -1}
+                  onClick={() => chooseAudience(type)}
+                  onKeyDown={(event) => {
+                    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+                    event.preventDefault();
+                    const next = event.key === "Home" ? "college" : event.key === "End" ? "company" : isCollege ? "company" : "college";
+                    chooseAudience(next);
+                    tabsRef.current?.querySelector<HTMLButtonElement>("#audience-" + next)?.focus();
+                  }}
+                  className={"min-h-12 rounded-xl px-3 py-2.5 text-sm font-semibold transition " +
+                    (audience === type ? "bg-accent text-ink-800 shadow-sm" : "text-muted hover:bg-ink-900 hover:text-white")}
+                >
+                  {AUDIENCES[type].label}
+                </button>
+              ))}
             </div>
-          </section>
+          </div>
+
+          <div id="partner-offerings" role="tabpanel" aria-labelledby={"audience-" + audience} tabIndex={0} className="mt-7 rounded-[2rem]">
+            <div className="flex flex-wrap items-end justify-between gap-5 rounded-[1.75rem] border border-[#e1d8f5] bg-[#f4efff] px-5 py-7 sm:px-8">
+              <div className="max-w-2xl">
+                <h2 className="h-section">{info.title}</h2>
+                <p className="mt-3 max-w-xl leading-relaxed text-muted">{info.description}</p>
+              </div>
+              {isCollege && modules.length > 0 && (
+                <a href="#modules-covered" className="btn-ghost">See modules covered</a>
+              )}
+            </div>
+
+            <div key={audience} className={"mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4 " + (isCollege ? "lg:grid-cols-3" : "")}>
+              {info.offerings.map((offering, index) => (
+                <article key={offering.id} className="partner-tile" style={{ animationDelay: `${index * 45}ms` }}>
+                  <div className="flex items-center gap-3">
+                    <span className="partner-tile-icon"><OfferingIcon id={offering.id} /></span>
+                    <h3 className="text-lg font-bold leading-tight">{offering.title}</h3>
+                  </div>
+                  <p className="mt-3 leading-relaxed text-muted">{offering.description}</p>
+                </article>
+              ))}
+            </div>
+
+            {isCollege && modules.length > 0 && <CampusModules modules={modules} />}
+          </div>
+        </div>
+      </section>
 
       <section className="section" id="partner">
-        <div ref={formRef} className="container grid scroll-mt-24 items-start gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+        <div className="container grid items-start gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
           <div>
             <p className="eyebrow">Start a conversation</p>
-            <h2 className="h-section mt-3">What can we help you build?</h2>
-            <p className="lead mt-4 max-w-md">Tell us what your campus or team needs. We&apos;ll get back within two working days.</p>
+            <h2 className="h-section mt-3">Plan a learning partnership.</h2>
+            <p className="lead mt-4 max-w-md">Tell us who you are training, what they need to learn and when you want to start.</p>
             {partnerColleges.length > 0 && <div className="mt-6"><p className="text-xs font-semibold uppercase tracking-wider text-muted">Partner colleges</p><p className="mt-2 text-sm text-zinc-300">{partnerColleges.join(" · ")}</p></div>}
-            <a href={`mailto:${email}?subject=Partnership`} className="mt-6 inline-block break-all text-sm font-semibold text-accent hover:underline">{email}</a>
+            <a href={"mailto:" + email + "?subject=Partnership"} className="mt-6 inline-block break-all text-sm font-semibold text-accent hover:underline">{email}</a>
           </div>
-          <PartnerForm audience={audience} offeringId={offeringId} onAudience={chooseAudience} onOffering={setOfferingId} />
+          <PartnerForm audience={audience} offeringId={offeringId} onAudience={(value) => chooseAudience(value, false)} onOffering={setOfferingId} />
         </div>
       </section>
     </>
+  );
+}
+
+function CampusModules({ modules }: { modules: ModuleSummary[] }) {
+  return (
+    <section id="modules-covered" aria-labelledby="modules-covered-title" className="mt-10 rounded-[2rem] border border-[#dcd3fb] bg-[#f4f0ff] px-5 py-7 sm:mt-14 sm:p-8 lg:p-10">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h3 id="modules-covered-title" className="h-section">Modules covered</h3>
+          <p className="mt-3 max-w-2xl leading-relaxed text-muted">Choose the topics and format that fit your cohort and academic calendar.</p>
+        </div>
+        <Link href="/workshops" className="btn-ghost">View all modules</Link>
+      </div>
+      <ul className="mt-6 grid gap-4 md:grid-cols-2">
+        {modules.map((workshop) => (
+          <li key={workshop.slug} className="flex flex-col rounded-2xl border border-line bg-ink-800 p-5 sm:p-6">
+            <h4 className="text-xl font-bold">{workshop.title}</h4>
+            {workshop.duration && <p className="mt-1 text-sm font-medium text-accent-deep">{workshop.duration}</p>}
+            {workshop.learn.length > 0 && (
+              <ul className="mb-4 mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted marker:text-accent">
+                {workshop.learn.map((topic, index) => <li key={index}>{topic}</li>)}
+              </ul>
+            )}
+            <Link href={"/workshops/" + workshop.slug} className="mt-auto inline-flex min-h-11 items-center self-start rounded-md text-sm font-semibold text-accent hover:underline">
+              View curriculum<span className="sr-only"> for {workshop.title}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -153,7 +197,7 @@ function PartnerForm({ audience, offeringId, onAudience, onOffering }: { audienc
       <fieldset>
         <legend className="label">I represent a</legend>
         <div className="grid grid-cols-2 gap-3">
-          {ORDER.map((type) => <label key={type} className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-3 text-sm font-medium ${audience === type ? "border-accent bg-accent/[.04] text-accent" : "border-line text-zinc-300"}`}><input type="radio" name="partnerType" value={type} checked={audience === type} onChange={() => onAudience(type)} className="accent-[#5B3DF5]" />{type === "college" ? "College" : "Company / startup"}</label>)}
+          {ORDER.map((type) => <label key={type} className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-3 text-sm font-medium ${audience === type ? "border-accent bg-accent/[.04] text-accent" : "border-line text-zinc-300"}`}><input type="radio" name="partnerType" value={type} checked={audience === type} onChange={() => onAudience(type)} className="accent-[#5B3DF5]" />{type === "college" ? "College / university" : "Organisation"}</label>)}
         </div>
       </fieldset>
       <div>

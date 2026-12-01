@@ -12,21 +12,20 @@ export default async function TermsPage() {
         <p className="eyebrow">Legal</p>
         <h1 className="mt-3 text-4xl font-bold sm:text-5xl">Terms of Service</h1>
 
-        <p>By using the {site.name} website, registering for the buildathon or enrolling in a bootcamp, you agree to these terms.</p>
+        <p>By using the {site.name} website, you agree to these terms. This website describes teaching partnerships, learning modules and the Prodathon campus buildathon format.</p>
 
-        <h2>The buildathon</h2>
+        <h2>Earlier Prodathon events</h2>
         <ul>
           <li>Registration and participation in the buildathon are free.</li>
-          <li>Eligibility, format, judging criteria and prizes are described on the Buildathon page and in the rulebook shared with registrants. We may update them before the event.</li>
+          <li>Eligibility, format, judging criteria and prizes for earlier events were described in the rulebook shared with registrants.</li>
           <li>Purchasing a bootcamp is never required to participate, and has no effect on judging.</li>
           <li>You keep ownership of what you build. By submitting, you allow us to showcase your project name, team name and demo for promotional purposes.</li>
           <li>We may disqualify entries that break the rules or our code of conduct.</li>
         </ul>
 
-        <h2>Bootcamps</h2>
+        <h2>Earlier individual bootcamp purchases</h2>
         <ul>
           <li>Bootcamps are delivered live over Zoom. Schedules are communicated by email after enrollment.</li>
-          <li>Prices are shown at checkout, inclusive of applicable taxes unless stated otherwise.</li>
           <li>Your enrollment is personal and may not be shared or resold.</li>
           <li>Bootcamp materials and recordings are for your personal learning only.</li>
         </ul>

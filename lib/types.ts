@@ -5,8 +5,6 @@ export type Workshop = {
   title: string;
   tagline: string; // one-line value prop shown on the tile
   description: string; // longer pitch for the detail page
-  price: number; // in major currency units (e.g. 1499 = ₹1,499)
-  compareAtPrice?: number; // optional "was" price
   tag?: string; // small badge e.g. "Most popular"
   image?: string; // optional image URL; tiles fall back to a generated graphic
   duration: string; // e.g. "2 live sessions · 4 hrs"
@@ -21,7 +19,6 @@ export type Workshop = {
   agenda?: AgendaItem[]; // session-by-session curriculum, rendered as an accordion
   sessions?: Session[]; // concrete dates; when empty, `schedule` text is shown instead
   tools?: string[]; // tools/stack chips, e.g. "Python", "OpenAI API"
-  emiPerMonth?: number; // optional "or ₹X/month" EMI line on the price card
   highlights?: { value: string; label: string }[]; // stats strip under the hero, e.g. { "16", "weeks" }
   comparison?: { benefit: string; others: string; us: string }[]; // "Why choose us" table
   projects?: { title: string; body: string }[]; // real-world projects section

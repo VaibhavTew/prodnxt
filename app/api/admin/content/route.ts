@@ -24,17 +24,16 @@ function validateContent(c: Content | null): string | null {
   for (const key of ["site", "hackathon", "progress", "workshops", "colleges", "sponsors", "testimonials", "team"] as const) {
     if (!(key in c)) return `Missing section: ${key}`;
   }
-  if (!Array.isArray(c.workshops)) return "bootcamps must be a list.";
+  if (!Array.isArray(c.workshops)) return "Teaching modules must be a list.";
   const slugs = new Set<string>();
   for (const w of c.workshops) {
-    if (!w.title) return "Every bootcamp needs a title.";
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(w.slug || "")) return `Bootcamp "${w.title}" needs a slug like "my-workshop".`;
-    if (slugs.has(w.slug)) return `Duplicate bootcamp slug: ${w.slug}`;
+    if (!w.title) return "Every teaching module needs a title.";
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(w.slug || "")) return `Module "${w.title}" needs a slug like "my-module".`;
+    if (slugs.has(w.slug)) return `Duplicate teaching module slug: ${w.slug}`;
     slugs.add(w.slug);
-    if (typeof w.price !== "number" || !(w.price > 0)) return `Bootcamp "${w.title}" needs a price above 0.`;
     for (const s of w.sessions ?? []) {
-      if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s.start || "")) return `Bootcamp "${w.title}" has a session without a valid start date/time.`;
-      if (!(s.durationMins > 0)) return `Bootcamp "${w.title}" has a session with no duration.`;
+      if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s.start || "")) return `Module "${w.title}" has a session without a valid start date/time.`;
+      if (!(s.durationMins > 0)) return `Module "${w.title}" has a session with no duration.`;
     }
   }
   const p = c.progress;
