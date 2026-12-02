@@ -110,7 +110,7 @@ export default function PartnerExplorer({ email, partnerColleges, modules }: {
                     <span className="partner-tile-icon"><OfferingIcon id={offering.id} /></span>
                     <h3 className="text-lg font-bold leading-tight">{offering.title}</h3>
                   </div>
-                  <p className="mt-3 leading-relaxed text-muted">{offering.description}</p>
+                  <p className="mt-3 leading-relaxed text-[#49445c]">{offering.description}</p>
                 </article>
               ))}
             </div>

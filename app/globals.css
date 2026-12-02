@@ -90,29 +90,32 @@
   }
 
   .partner-tile {
-    --tile-surface: #f6f1ff;
-    --tile-border: #e6dbf7;
-    --tile-icon-bg: #ede2ff;
+    --tile-surface: #e0d0ff;
+    --tile-surface-light: #f0e8ff;
+    --tile-border: #d4c1f8;
+    --tile-icon-bg: #d6c2fa;
     --tile-icon-fg: #56349c;
     @apply rounded-2xl border p-4 sm:p-5;
     border-color: var(--tile-border);
-    background: linear-gradient(150deg, var(--tile-surface), #fff 82%);
+    background: linear-gradient(150deg, var(--tile-surface), var(--tile-surface-light));
     box-shadow: 0 7px 20px -16px rgb(48 31 72 / .4);
   }
 
   .partner-tile:nth-child(3),
   .partner-tile:nth-child(4) {
-    --tile-surface: #f1f8f4;
-    --tile-border: #dceae2;
-    --tile-icon-bg: #e2f1e8;
+    --tile-surface: #cceada;
+    --tile-surface-light: #e7f6ee;
+    --tile-border: #badfc9;
+    --tile-icon-bg: #bfe3ce;
     --tile-icon-fg: #286548;
   }
 
   .partner-tile:nth-child(5),
   .partner-tile:nth-child(6) {
-    --tile-surface: #f0f6fc;
-    --tile-border: #dce8f4;
-    --tile-icon-bg: #e4eefb;
+    --tile-surface: #cfe5ff;
+    --tile-surface-light: #e7f2ff;
+    --tile-border: #bed9f6;
+    --tile-icon-bg: #bfd9f8;
     --tile-icon-fg: #375c89;
   }
 
