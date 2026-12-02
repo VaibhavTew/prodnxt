@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AUDIENCES, type Audience } from "@/lib/partners";
@@ -115,6 +116,7 @@ export default function PartnerExplorer({ email, partnerColleges, modules }: {
             </div>
 
             {isCollege && modules.length > 0 && <CampusModules modules={modules} />}
+            {isCollege && <SampleCertificate />}
           </div>
         </div>
       </section>
@@ -132,6 +134,33 @@ export default function PartnerExplorer({ email, partnerColleges, modules }: {
         </div>
       </section>
     </>
+  );
+}
+
+function SampleCertificate() {
+  const image = "/partnerships/sample-certificate.webp";
+
+  return (
+    <section aria-labelledby="sample-certificate-title" className="mt-10 grid items-center gap-7 rounded-[2rem] border border-[#e1d8f5] bg-[#f8f5ff] p-5 sm:mt-14 sm:p-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-10 lg:p-10">
+      <div>
+        <h3 id="sample-certificate-title" className="h-section">Certificate of completion</h3>
+        <p className="mt-3 max-w-md leading-relaxed text-muted">
+          Students who complete the program receive a certificate featuring ProdNxt Academy and their college name.
+        </p>
+        <a href={image} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-5">
+          View sample certificate<span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </div>
+      <Image
+        src={image}
+        alt="Sample certificate of completion for Sample Learner, featuring ProdNxt Academy and the placeholder Your College Name"
+        width={1440}
+        height={1000}
+        loading="lazy"
+        unoptimized
+        className="h-auto w-full rounded-lg border border-[#dcd1ef] shadow-[0_16px_30px_-22px_rgba(66,40,113,.55)]"
+      />
+    </section>
   );
 }
 
