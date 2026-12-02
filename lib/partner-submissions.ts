@@ -11,8 +11,9 @@ export function partnerPayload(fields: Record<string, string>): Omit<PartnerEnqu
   if (fields.offering && !offering) throw new PartnerValidationError("Please select a valid area of interest.");
 
   const phone = fields.phone?.trim() || "";
+  if (!phone) throw new PartnerValidationError("Please enter your phone number.");
   const digits = phone.replace(/\D/g, "");
-  if (phone && (!/^\+?[\d\s()-]+$/.test(phone) || digits.length < 7 || digits.length > 15)) {
+  if (!/^\+?[\d\s()-]+$/.test(phone) || digits.length < 7 || digits.length > 15) {
     throw new PartnerValidationError("Please enter a phone number with 7 to 15 digits.");
   }
 

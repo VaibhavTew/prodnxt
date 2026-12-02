@@ -242,7 +242,10 @@ function PartnerForm({ audience, offeringId, onAudience, onOffering }: { audienc
         <div><label htmlFor="pf-org" className="label">{audience === "college" ? "College / institution" : "Company"}</label><input id="pf-org" name="organization" className="field" required maxLength={160} autoComplete="organization" /></div>
         <div><label htmlFor="pf-role" className="label">Your role <span className="text-xs text-muted">(optional)</span></label><input id="pf-role" name="role" className="field" maxLength={100} autoComplete="organization-title" /></div>
       </div>
-      <div><label htmlFor="pf-phone" className="label">Phone <span className="text-xs text-muted">(optional)</span></label><input id="pf-phone" name="phone" className="field" type="tel" inputMode="tel" autoComplete="tel" /></div>
+      <div>
+        <label htmlFor="pf-phone" className="label">Phone number <span className="text-xs text-muted">(required)</span></label>
+        <input id="pf-phone" name="phone" className="field" type="tel" inputMode="tel" autoComplete="tel" required />
+      </div>
       <div><label htmlFor="pf-message" className="label">What do you have in mind? <span className="text-xs text-muted">(optional)</span></label><textarea id="pf-message" name="message" className="field resize-y" maxLength={2500} rows={3} placeholder="Your goals, team size, or a challenge you're exploring" /></div>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       {error && <p className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}

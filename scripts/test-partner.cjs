@@ -61,8 +61,7 @@ global.fetch = async (url, options) => {
 
 (async () => {
   assert.deepEqual(partnerPayload(input), expected);
-  const optional = partnerPayload({ ...input, role: "", phone: "", offering: "", message: "" });
-  assert.equal(optional.phone, "");
+  const optional = partnerPayload({ ...input, role: "", offering: "", message: "" });
   assert.equal(optional.role, "");
   assert.equal(optional.interested, "General enquiry");
   for (const phone of ["-------", "123", "1234567890123456", "98abc76543210"]) {
@@ -90,7 +89,12 @@ global.fetch = async (url, options) => {
 
   assert.equal((await POST(request({ ...input, phone: "-------" }))).status, 400);
   assert.equal((await POST(request({ ...input, offering: "invalid" }))).status, 400);
-  assert.equal((await POST(request({ ...input, type: "contact" }))).status, 200);
+  for (const partnerType of ["college", "company"]) {
+    const missingPhone = await POST(request({ ...input, partnerType, phone: " ", offering: "" }));
+    assert.equal(missingPhone.status, 400);
+    assert.equal((await missingPhone.json()).error, "Please enter your phone number.");
+  }
+  assert.equal((await POST(request({ ...input, type: "contact", phone: "" }))).status, 200);
   assert.equal((await listRecords("leads")).length, 1);
   assert.equal((await listRecords("partners")).length, 1);
   assert.equal(notifications.length, 1);
