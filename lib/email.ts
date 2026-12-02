@@ -8,16 +8,17 @@ import type { Enrollment, Lead } from "./types";
  * Otherwise messages are logged to the console so local dev works with no setup.
  * To use another provider, replace `sendEmail` only.
  */
-export async function sendEmail(opts: { to: string; subject: string; html: string }) {
+export async function sendEmail(opts: { to: string; subject: string; html: string; defaultFrom?: string }): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM
     ?.trim()
     .replace(/^Prodathon(?=\s*<)/, "ProdNxt Academy")
     .replace(/(^|<)hello@prodathon\.com(?=>|$)/i, "$1help@prodnxt.in")
+    || opts.defaultFrom
     || "ProdNxt Academy <onboarding@resend.dev>";
   if (!key) {
     console.log(`[email:dev] to=${opts.to} subject="${opts.subject}"`);
-    return;
+    return false;
   }
   try {
     const res = await fetch("https://api.resend.com/emails", {
@@ -26,9 +27,11 @@ export async function sendEmail(opts: { to: string; subject: string; html: strin
       body: JSON.stringify({ from, to: [opts.to], subject: opts.subject, html: opts.html }),
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) console.error("[email] send failed", res.status, await res.text());
+    if (!res.ok) console.error("[email] send failed", res.status);
+    return res.ok;
   } catch (err) {
-    console.error("[email] send error", err);
+    console.error("[email] send error", err instanceof Error ? err.name : "UnknownError");
+    return false;
   }
 }
 
@@ -70,10 +73,10 @@ export function adminNotice(subject: string, fields: Record<string, string | und
   return { to, subject: `[ProdNxt Academy] ${subject}`, html: layout(`<h2 style="color:#fff">${esc(subject)}</h2><table>${rows}</table>`) };
 }
 
-export function leadNotice(lead: Lead) {
+export function leadNotice(lead: Omit<Lead, "id" | "createdAt">) {
   const subject =
     lead.type === "partner" ? "New partnership enquiry" : lead.type === "sponsor" ? "New sponsor enquiry" : "New contact message";
-  return adminNotice(subject, {
+  const notice = adminNotice(subject, {
     Name: lead.name,
     Email: lead.email,
     Phone: lead.phone,
@@ -81,4 +84,7 @@ export function leadNotice(lead: Lead) {
     Role: lead.role,
     Message: lead.message,
   }, lead.type === "partner" ? defaultContent.site.email : undefined);
+  return notice && lead.type === "partner"
+    ? { ...notice, defaultFrom: `ProdNxt Academy <${defaultContent.site.email}>` }
+    : notice;
 }

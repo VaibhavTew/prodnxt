@@ -7,6 +7,7 @@ const ts = require("typescript");
 
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "prodnxt-partner-"));
 process.env.DATA_DIR = dataDir;
+delete process.env.VERCEL;
 delete process.env.FORM_WEBHOOK_URL;
 delete process.env.ADMIN_EMAIL;
 process.env.RESEND_API_KEY = "re_mock_test";
@@ -48,13 +49,14 @@ const request = (body) => new Request("http://localhost/api/lead", {
 });
 
 const notifications = [];
+let emailStatus = 200;
 global.fetch = async (url, options) => {
   notifications.push({
     url: String(url),
     body: JSON.parse(options.body),
     savedCount: (await listRecords("partners")).length,
   });
-  return new Response(null, { status: 200 });
+  return new Response(null, { status: emailStatus });
 };
 
 (async () => {
@@ -101,7 +103,37 @@ global.fetch = async (url, options) => {
   assert.match(csv.headers.get("content-type"), /text\/csv/);
   assert.ok((await csv.text()).includes(expected.college));
 
-  console.log("PASS: local partnership storage, one email after save, validation, and authenticated records and CSV.");
+  process.env.VERCEL = "1";
+  delete process.env.EMAIL_FROM;
+  assert.equal((await POST(request(input))).status, 200);
+  assert.equal(notifications.length, 2);
+  assert.equal(notifications[1].body.from, "ProdNxt Academy <help@prodnxt.in>");
+  assert.deepEqual(notifications[1].body.to, ["help@prodnxt.in"]);
+  assert.equal((await listRecords("partners")).length, 1);
+
+  emailStatus = 403;
+  assert.equal((await POST(request(input))).status, 503);
+  assert.equal(notifications.length, 3);
+  delete process.env.RESEND_API_KEY;
+  assert.equal((await POST(request(input))).status, 503);
+  assert.equal(notifications.length, 3);
+
+  delete process.env.VERCEL;
+  process.env.RESEND_API_KEY = "re_mock_test";
+  emailStatus = 200;
+  const mkdir = fs.promises.mkdir;
+  fs.promises.mkdir = async () => { throw Object.assign(new Error("Read-only filesystem"), { code: "EROFS" }); };
+  try {
+    assert.equal((await POST(request(input))).status, 200);
+    assert.equal(notifications.length, 4);
+    assert.equal((await listRecords("partners")).length, 1);
+    emailStatus = 403;
+    assert.equal((await POST(request(input))).status, 503);
+  } finally {
+    fs.promises.mkdir = mkdir;
+  }
+
+  console.log("PASS: local storage and admin export, email-only submission on Vercel and read-only hosts, and rejected or missing email delivery.");
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;

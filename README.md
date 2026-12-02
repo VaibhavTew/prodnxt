@@ -20,9 +20,9 @@ Open http://localhost:3000. Copy `.env.example` to `.env.local` to configure ema
 
 ## Enquiry storage
 
-Partnership enquiries save to `partners.json` in `DATA_DIR`. With `RESEND_API_KEY` and a verified `EMAIL_FROM` sender configured, each saved partnership enquiry triggers an email to `help@prodnxt.in`.
+Partnership enquiries on a writable server save to `partners.json` in `DATA_DIR` and trigger an email to `help@prodnxt.in`. On Vercel or when the filesystem denies the write, the inbox receives the enquiry and the form reports success once Resend accepts it.
 
-The admin panel reads and exports the records in `DATA_DIR`. Use a persistent writable directory and a single app instance for this file-based store in production.
+Set `RESEND_API_KEY` in the deployment and verify the sender domain in Resend. Partnership emails use `ProdNxt Academy <help@prodnxt.in>` when `EMAIL_FROM` is unset. The admin panel reads and exports only records in `DATA_DIR`. Use a persistent writable directory and a single app instance for file-based records.
 
 `/register` opens the public Prodathon overview. Older enrollment URLs lead to the relevant curriculum, and older payment confirmations can still be processed.
 
