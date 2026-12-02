@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Copy `.env.example` to `.env.local` if you need to configure Supabase or the admin panel. Set `ADMIN_PASSWORD` to sign in at http://localhost:3000/admin.
+Open http://localhost:3000. Copy `.env.example` to `.env.local` to configure email or the admin panel. Set `ADMIN_PASSWORD` to sign in at http://localhost:3000/admin.
 
 ## Site content
 
@@ -20,9 +20,9 @@ Open http://localhost:3000. Copy `.env.example` to `.env.local` if you need to c
 
 ## Enquiry storage
 
-Partnership enquiries save to `public.partner` in Supabase using server-only `SUPABASE_URL` and `SUPABASE_SECRET_KEY`. See [partnership setup and field mapping](docs/partner-supabase.md). `ADMIN_EMAIL`, `RESEND_API_KEY` and `EMAIL_FROM` configure optional email notifications.
+Partnership enquiries save to `partners.json` in `DATA_DIR`. With `RESEND_API_KEY` and a verified `EMAIL_FROM` sender configured, each saved partnership enquiry triggers an email to `help@prodnxt.in`.
 
-Historical records and editable content use the filesystem in `DATA_DIR`. Use persistent storage for that directory in production.
+The admin panel reads and exports the records in `DATA_DIR`. Use a persistent writable directory and a single app instance for this file-based store in production.
 
 `/register` opens the public Prodathon overview. Older enrollment URLs lead to the relevant curriculum, and older payment confirmations can still be processed.
 

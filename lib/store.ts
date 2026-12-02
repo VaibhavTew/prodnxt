@@ -4,13 +4,13 @@ import path from "path";
 import { randomUUID } from "crypto";
 import { cache } from "react";
 import { defaultContent } from "./defaults";
-import type { Content, Enrollment, Lead } from "./types";
+import type { Content, Enrollment, Lead, PartnerEnquiry } from "./types";
 
-// Stores editable site content and records from earlier public forms and checkout.
+// Stores editable site content, partnership enquiries and historical records.
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(process.cwd(), "data"));
-type Collections = { enrollments: Enrollment; leads: Lead };
+type Collections = { enrollments: Enrollment; leads: Lead; partners: PartnerEnquiry };
 export type CollectionName = keyof Collections;
-export const COLLECTIONS: CollectionName[] = ["enrollments", "leads"];
+export const COLLECTIONS: CollectionName[] = ["enrollments", "leads", "partners"];
 
 let writeChain: Promise<unknown> = Promise.resolve();
 function serialized<T>(fn: () => Promise<T>): Promise<T> {
@@ -88,7 +88,7 @@ export async function addRecord<K extends CollectionName>(
     rows.push(record);
     await writeJson(`${name}.json`, rows);
   });
-  void mirrorToWebhook(name, record);
+  if (name !== "partners") void mirrorToWebhook(name, record);
   return record;
 }
 

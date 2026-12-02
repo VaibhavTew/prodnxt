@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { addRecord } from "@/lib/store";
 import { isBot, pick } from "@/lib/validate";
 import { leadNotice, sendEmail } from "@/lib/email";
-import { partnerPayload, PartnerValidationError, savePartnerEnquiry } from "@/lib/partner-submissions";
+import { partnerPayload, PartnerValidationError } from "@/lib/partner-submissions";
 import type { Lead } from "@/lib/types";
 
 // Handles "Partner with us" (colleges), sponsor enquiries and the general contact form.
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
   let lead: Lead;
   try {
     if (type === "partner") {
-      const saved = await savePartnerEnquiry(partnerPayload(d));
+      const saved = await addRecord("partners", partnerPayload(d));
       lead = {
         id: saved.id, createdAt: saved.createdAt, type,
         name: saved.name, email: saved.email, phone: saved.phone || undefined,

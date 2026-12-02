@@ -114,3 +114,15 @@ export type Lead = {
   role?: string;
   message: string;
 };
+
+export type PartnerEnquiry = {
+  id: string;
+  createdAt: string;
+  name: string;
+  email: string;
+  college: string;
+  role: string;
+  phone: string;
+  description: string;
+  interested: string;
+};

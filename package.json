@@ -12,7 +12,6 @@
     "test:partner": "node scripts/test-partner.cjs"
   },
   "dependencies": {
-    "@supabase/server": "^1.9.2",
     "next": "^15.5.29",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

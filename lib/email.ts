@@ -1,4 +1,5 @@
 import "server-only";
+import { defaultContent } from "./defaults";
 import { formatPrice, siteUrl } from "./format";
 import type { Enrollment, Lead } from "./types";
 
@@ -60,8 +61,7 @@ export function enrollmentEmail(enr: Enrollment) {
   };
 }
 
-export function adminNotice(subject: string, fields: Record<string, string | undefined>) {
-  const to = process.env.ADMIN_EMAIL;
+export function adminNotice(subject: string, fields: Record<string, string | undefined>, to = process.env.ADMIN_EMAIL) {
   if (!to) return null;
   const rows = Object.entries(fields)
     .filter(([, v]) => v)
@@ -72,7 +72,7 @@ export function adminNotice(subject: string, fields: Record<string, string | und
 
 export function leadNotice(lead: Lead) {
   const subject =
-    lead.type === "partner" ? "New college partnership lead" : lead.type === "sponsor" ? "New sponsor enquiry" : "New contact message";
+    lead.type === "partner" ? "New partnership enquiry" : lead.type === "sponsor" ? "New sponsor enquiry" : "New contact message";
   return adminNotice(subject, {
     Name: lead.name,
     Email: lead.email,
@@ -80,5 +80,5 @@ export function leadNotice(lead: Lead) {
     Organization: lead.organization,
     Role: lead.role,
     Message: lead.message,
-  });
+  }, lead.type === "partner" ? defaultContent.site.email : undefined);
 }

@@ -1,19 +1,17 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { COLLECTIONS, listRecords, type CollectionName } from "@/lib/store";
-import { listPartnerEnquiries } from "@/lib/partner-submissions";
 
 // GET /api/admin/records?collection=enrollments[&format=csv]
 export async function GET(req: Request) {
   if (!(await isAdmin())) return NextResponse.json({ ok: false }, { status: 401 });
   const url = new URL(req.url);
   const name = url.searchParams.get("collection") as CollectionName;
-  const partner = url.searchParams.get("collection") === "partners";
-  if (!partner && !COLLECTIONS.includes(name)) return NextResponse.json({ ok: false, error: "Unknown collection" }, { status: 400 });
+  if (!COLLECTIONS.includes(name)) return NextResponse.json({ ok: false, error: "Unknown collection" }, { status: 400 });
 
   let rows: Record<string, unknown>[];
   try {
-    rows = (partner ? await listPartnerEnquiries() : await listRecords(name)).slice().reverse() as unknown as Record<string, unknown>[];
+    rows = (await listRecords(name)).slice().reverse() as unknown as Record<string, unknown>[];
   } catch {
     return NextResponse.json({ ok: false, error: "Submissions are temporarily unavailable. Please try again." }, { status: 503 });
   }
@@ -30,7 +28,7 @@ export async function GET(req: Request) {
   return new NextResponse(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="prodnxt-academy-${partner ? "partners" : name}-${new Date().toISOString().slice(0, 10)}.csv"`,
+      "Content-Disposition": `attachment; filename="prodnxt-academy-${name}-${new Date().toISOString().slice(0, 10)}.csv"`,
     },
   });
 }
