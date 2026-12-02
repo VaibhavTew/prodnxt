@@ -6,7 +6,7 @@ export const defaultContent: Content = {
   site: {
     name: "ProdNxt Academy",
     tagline: "Practical Product Management and AI training for universities and organisations.",
-    email: "hello@prodathon.com",
+    email: "help@prodnxt.in",
     phone: "",
     location: "Online · India",
     currency: "INR",

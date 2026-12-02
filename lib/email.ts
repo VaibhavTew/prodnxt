@@ -9,7 +9,11 @@ import type { Enrollment, Lead } from "./types";
  */
 export async function sendEmail(opts: { to: string; subject: string; html: string }) {
   const key = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM?.replace(/^Prodathon(?=\s*<)/, "ProdNxt Academy") || "ProdNxt Academy <onboarding@resend.dev>";
+  const from = process.env.EMAIL_FROM
+    ?.trim()
+    .replace(/^Prodathon(?=\s*<)/, "ProdNxt Academy")
+    .replace(/(^|<)hello@prodathon\.com(?=>|$)/i, "$1help@prodnxt.in")
+    || "ProdNxt Academy <onboarding@resend.dev>";
   if (!key) {
     console.log(`[email:dev] to=${opts.to} subject="${opts.subject}"`);
     return;

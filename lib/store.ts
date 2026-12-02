@@ -48,6 +48,9 @@ export const getContent = cache(async (): Promise<Content> => {
   const saved = await readJson<Partial<Content>>("content.json", {});
   const site = { ...defaultContent.site, ...saved.site };
   if (site.name === "Prodathon") site.name = defaultContent.site.name;
+  if (typeof site.email === "string" && site.email.trim().toLowerCase() === "hello@prodathon.com") {
+    site.email = defaultContent.site.email;
+  }
   if (site.tagline === "Learn AI. Build something real." || site.tagline === "Learn Product. Build with AI.") {
     site.tagline = defaultContent.site.tagline;
   }
