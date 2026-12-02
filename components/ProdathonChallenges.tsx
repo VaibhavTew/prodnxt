@@ -4,25 +4,22 @@ import { useRef, useState } from "react";
 
 const challenges = [
   {
-    id: "help-desk",
-    title: "Campus help desk",
-    problem: "Students need a quick way to find answers about campus services.",
-    prototype: "Build an assistant that answers questions using a sample campus FAQ.",
-    test: "Compare its answers with the FAQ and check that it flags questions the source can’t answer.",
+    id: "returns-triage",
+    title: "Returns triage",
+    prototype: "Build an agent that checks order history and return policies, drafts a response and routes exceptions to support staff.",
+    test: "Try a missing receipt and conflicting rules. Check that unresolved cases go to staff.",
   },
   {
-    id: "study-planner",
-    title: "Study planner",
-    problem: "Students have to juggle deadlines across several courses.",
-    prototype: "Turn a sample syllabus and a weekly schedule into a study plan students can adjust.",
-    test: "Try overlapping deadlines and shorter study windows. Check that the plan still fits the time available.",
+    id: "inventory-planning",
+    title: "Inventory planning",
+    prototype: "Build an agent that uses sales, stock levels and supplier lead times to recommend what to reorder within budget.",
+    test: "Simulate a demand spike and supplier delay. Check that the agent replans within budget and flags likely stockouts.",
   },
   {
-    id: "event-feedback",
-    title: "Event feedback",
-    problem: "Student organisers need to spot recurring issues across dozens of comments.",
-    prototype: "Group sample feedback into themes and show a few representative comments for each.",
-    test: "Compare the themes with a manual review and check how the prototype handles ambiguous comments.",
+    id: "product-insights",
+    title: "Product insights",
+    prototype: "Build an agent that combines customer feedback with usage data, ranks feature requests and cites evidence for each recommendation.",
+    test: "Check that duplicate feedback doesn’t inflate rankings and that conflicting usage trends are flagged.",
   },
 ];
 
@@ -31,12 +28,9 @@ export default function ProdathonChallenges() {
   const tabs = useRef<HTMLDivElement>(null);
 
   return (
-    <section className="border-y border-[#e1d8ee] bg-[#ede6fa] py-12 sm:py-16" aria-labelledby="prodathon-challenges-title">
+    <section className="border-y border-[#e1d8ee] bg-[#ede6fa] py-10 sm:py-14" aria-labelledby="prodathon-challenges-title">
       <div className="container grid items-start gap-7 lg:grid-cols-[.75fr_1.25fr] lg:gap-14">
-        <div>
-          <h2 id="prodathon-challenges-title" className="marketing-heading">What could students build?</h2>
-          <p className="lead mt-3 max-w-sm">Explore three sample challenges and see how a team could test each idea.</p>
-        </div>
+        <h2 id="prodathon-challenges-title" className="marketing-heading">Sample challenges</h2>
         <div className="min-w-0 rounded-[1.75rem] border border-[#d8cce9] bg-ink-800 p-4 shadow-[0_10px_25px_-18px_rgba(47,21,83,.55)] sm:p-6">
           <div ref={tabs} role="tablist" aria-label="Sample Prodathon challenges" className="grid grid-cols-3 gap-1 rounded-xl bg-[#f0eaf8] p-1 sm:gap-2">
             {challenges.map((challenge, index) => (
@@ -81,9 +75,7 @@ export default function ProdathonChallenges() {
               tabIndex={0}
               className="mt-4 rounded-xl px-2 pb-2 pt-1 sm:mt-5"
             >
-              <h3 className="text-xl font-bold">{challenge.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted">{challenge.problem}</p>
-              <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+              <dl className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl bg-ink p-4">
                   <dt className="font-semibold text-accent-deep">Prototype</dt>
                   <dd className="mt-1.5 leading-relaxed text-muted">{challenge.prototype}</dd>

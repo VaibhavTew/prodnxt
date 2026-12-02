@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
 
 const colleges = [
   { name: "Indira Institute of Management", location: "Pune", logo: "/logos/colleges/indira.png" },
@@ -27,23 +24,11 @@ function CollegeList({ copy = false }: { copy?: boolean }) {
 }
 
 export default function CollegeMarquee() {
-  const [paused, setPaused] = useState(false);
-
   return (
-    <section className="border-b border-line bg-ink-800 py-7" aria-labelledby="college-examples">
+    <section className="border-b border-line bg-ink-800 py-7" aria-labelledby="college-partners-title">
       <div className="container">
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 id="college-examples" className="font-sans text-sm font-semibold">Examples of Indian MBA institutions</h2>
-          <button
-            type="button"
-            className="college-motion-button shrink-0 rounded-full border border-line px-3 py-1.5 text-sm font-medium text-muted hover:border-accent hover:text-accent"
-            onClick={() => setPaused((current) => !current)}
-            aria-controls="college-logo-strip"
-          >
-            {paused ? "Play motion" : "Pause motion"}
-          </button>
-        </div>
-        <div id="college-logo-strip" className="college-window" data-paused={paused}>
+        <h2 id="college-partners-title" className="mb-4 font-sans text-base font-semibold">Partners</h2>
+        <div className="college-window" role="group" aria-label="College logos" tabIndex={0}>
           <div className="college-track">
             <CollegeList />
             <CollegeList copy />

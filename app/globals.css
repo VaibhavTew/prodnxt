@@ -161,8 +161,7 @@
 
 .college-window { overflow: hidden; }
 .college-track { @apply flex w-max animate-marquee; }
-.college-window[data-paused="true"] .college-track,
-.college-window:focus-within .college-track { animation-play-state: paused; }
+.college-window:focus .college-track { animation-play-state: paused; }
 .college-list { display: flex; gap: .75rem; padding-right: .75rem; }
 .college-tile {
   @apply flex w-72 items-center gap-3 rounded-xl border border-line bg-ink px-3 py-3;
@@ -175,7 +174,7 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .college-track { width: auto; animation: none; }
-  .college-motion-button, .college-list-copy { display: none; }
+  .college-list-copy { display: none; }
   .college-list { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); padding-right: 0; }
   .college-tile { width: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
