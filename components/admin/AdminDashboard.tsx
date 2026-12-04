@@ -7,7 +7,7 @@ import type { AgendaItem, Content, Instructor, Logo, Session, Workshop } from "@
 type Tab = "workshops" | "partners" | "json" | "data";
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "workshops", label: "Teaching modules" },
+  { id: "workshops", label: "Bootcamps" },
   { id: "partners", label: "College partners" },
   { id: "json", label: "All content (JSON)" },
   { id: "data", label: "Submissions" },
@@ -15,11 +15,11 @@ const TABS: { id: Tab; label: string }[] = [
 
 const blankWorkshop = (): Workshop => ({
   slug: `new-workshop-${Math.random().toString(36).slice(2, 6)}`,
-  title: "New teaching module",
+  title: "New bootcamp",
   tagline: "One-line value prop",
   description: "",
-  duration: "1 live session · 2 hrs",
-  schedule: "Dates announced soon",
+  duration: "Multi-day bootcamp",
+  schedule: "Dates agreed with the partner",
   level: "Beginner friendly",
   learn: [],
   forWho: [],
@@ -233,7 +233,7 @@ function WorkshopsEditor({ workshops, onChange }: { workshops: Workshop[]; onCha
           setOpen(workshops.length);
         }}
       >
-        + Add module
+        + Add bootcamp
       </button>
     </div>
   );
@@ -293,7 +293,7 @@ function InstructorEditor({ value, onChange }: { value: Instructor | undefined; 
 function AgendaEditor({ items, onChange }: { items: AgendaItem[]; onChange: (v: AgendaItem[]) => void }) {
   const up = (i: number, patch: Partial<AgendaItem>) => onChange(items.map((x, j) => (j === i ? { ...x, ...patch } : x)));
   return (
-    <SubSection title="Agenda (session by session)" hint="Shown as an accordion. Leave empty to hide the curriculum section.">
+    <SubSection title="Bootcamp topics" hint="Shown as an accordion. Leave empty to hide the topics section.">
       <div className="grid gap-3">
         {items.map((a, i) => (
           <div key={i} className="grid gap-3 rounded-xl bg-ink-800/60 p-3 sm:grid-cols-[1fr_1fr_auto]">
@@ -317,7 +317,7 @@ function SessionsEditor({ items, onChange }: { items: Session[]; onChange: (v: S
   return (
     <SubSection
       title="Dates & times (IST)"
-      hint='When dates are added, the module page shows a schedule with "Add to calendar" buttons.'
+      hint='When dates are added, the bootcamp page shows a schedule with "Add to calendar" buttons.'
     >
       <div className="grid gap-3">
         {items.map((s, i) => (

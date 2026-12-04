@@ -16,15 +16,15 @@ export default async function Home() {
           <div>
             <p className="eyebrow">Learning & development partnerships</p>
             <h1 className="mt-5 max-w-xl font-display text-[clamp(2.625rem,5.3vw,4.65rem)] font-bold leading-[1.04] tracking-[-.06em]">
-              Practical Product <br className="hidden xl:block" />
-              <span className="text-accent">&amp; AI training.</span>
+              Empowering Colleges to Build{" "}
+              <span className="block text-accent">AI-Ready Talent</span>
             </h1>
             <p className="lead mt-6 max-w-lg">
-              We partner with universities to teach industry-relevant modules and with organisations to upskill their employees.
+              We partner with colleges and universities to run short, standalone bootcamps in Product Management and Applied AI. We also train employees through hands-on programs.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/colleges#partner" className="btn-primary">Partner with us</Link>
-              <Link href="/workshops" className="btn-ghost">Explore teaching modules</Link>
+              <Link href="/workshops" className="btn-ghost">Explore bootcamps</Link>
             </div>
           </div>
           <div className="hero-visual">
@@ -53,8 +53,8 @@ export default async function Home() {
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <article className="audience-card bg-[#eeeaff]">
               <p className="eyebrow">For colleges & universities</p>
-              <h3 className="mt-4 text-3xl font-bold">Bring applied learning into the classroom.</h3>
-              <p className="mt-4 max-w-md leading-relaxed text-muted">Add live Product and AI modules to your academic calendar, with guided projects, doubt-clearing sessions, résumé workshops and placement preparation.</p>
+              <h3 className="mt-4 text-3xl font-bold">Host a bootcamp on your campus.</h3>
+              <p className="mt-4 max-w-md leading-relaxed text-muted">Give students a few days of guided practice and project work. We agree on the topics and schedule with your college, and can also run résumé workshops and placement preparation.</p>
               <Link href="/colleges#colleges" className="btn-ghost mt-auto self-start">Campus partnerships</Link>
             </article>
             <article className="audience-card bg-[#edf4f7]">
@@ -72,10 +72,10 @@ export default async function Home() {
           <div className="container">
             <div className="flex flex-wrap items-end justify-between gap-5">
               <div>
-                <h2 className="marketing-heading">What we teach.</h2>
+                <h2 className="marketing-heading">Explore our bootcamps.</h2>
                 <p className="lead mt-4 max-w-2xl">Give learners a chance to practise product decisions, build AI workflows and present working prototypes.</p>
               </div>
-              <Link href="/workshops" className="btn-ghost">View all modules</Link>
+              <Link href="/workshops" className="btn-ghost">View all bootcamps</Link>
             </div>
             <div className="mt-9 grid gap-5 md:grid-cols-2">
               {programs.map((workshop) => <ModuleTile key={workshop.slug} w={workshop} />)}

@@ -7,8 +7,8 @@ export function PartnershipProcess() {
       body: "We learn about your students or employees, their experience, and what they need to be able to do by the end of the program.",
     },
     {
-      title: "Batch size and modules",
-      body: "We confirm how many learners will attend and choose the modules and practical exercises that suit their level.",
+      title: "Group size and topics",
+      body: "We confirm how many learners will attend and choose topics and exercises that suit their level.",
     },
     {
       title: "Dates and session schedule",
@@ -24,7 +24,7 @@ export function PartnershipProcess() {
     },
     {
       title: "Live delivery and feedback",
-      body: "ProdNxt instructors teach the modules, guide hands-on work, and give learners feedback on their projects.",
+      body: "ProdNxt instructors lead the sessions, guide hands-on work and give learners feedback on their projects.",
     },
   ];
 
@@ -57,7 +57,7 @@ export function PartnershipCTA({ title = "Let’s design your next training prog
         <div className="partnership-cta flex flex-wrap items-end justify-between gap-7 rounded-[2rem] px-6 py-9 sm:px-10 sm:py-12">
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl font-bold text-[#fff] sm:text-4xl">{title}</h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-[#e1dbff]">Share your learners’ goals, cohort size and timing. We’ll suggest a format and modules that fit.</p>
+            <p className="mt-4 max-w-xl leading-relaxed text-[#e1dbff]">Share your learners’ goals, cohort size and preferred dates. We’ll suggest topics and a schedule that fit.</p>
           </div>
           <Link href="/colleges#partner" className="btn bg-[#fff] text-[#301e73] hover:bg-[#ece5ff]">Send a partnership enquiry</Link>
         </div>

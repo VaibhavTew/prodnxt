@@ -9,7 +9,7 @@ export default function NotFound() {
         <p className="lead mt-3">The link may be outdated or the address may have changed.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/" className="btn-primary">Back to home</Link>
-          <Link href="/workshops" className="btn-ghost">Browse programs</Link>
+          <Link href="/workshops" className="btn-ghost">Browse bootcamps</Link>
         </div>
       </div>
     </section>

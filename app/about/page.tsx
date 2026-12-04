@@ -6,7 +6,7 @@ import { PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Meet the founders of ProdNxt Academy, a teaching partner for universities and organisations.",
+  description: "Meet the founders of ProdNxt Academy, a partner for campus bootcamps and workplace training.",
 };
 
 export default async function AboutPage() {
@@ -16,8 +16,8 @@ export default async function AboutPage() {
     <>
       <PageHero
         eyebrow="About ProdNxt Academy"
-        title={<>A teaching partner for <span className="text-accent">campuses and teams.</span></>}
-        sub="We bring product management and AI engineering experience into classrooms and workplaces. Our sessions combine instruction with the chance to practise on a relevant problem."
+        title={<>A training partner for <span className="text-accent">campuses and teams.</span></>}
+        sub="We bring product management and AI engineering experience to campus bootcamps and workplace training. Learners practise what we teach on a problem relevant to them."
       />
       {team.length > 0 && (
         <section className="section" id="team">

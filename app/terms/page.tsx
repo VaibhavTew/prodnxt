@@ -12,7 +12,7 @@ export default async function TermsPage() {
         <p className="eyebrow">Legal</p>
         <h1 className="mt-3 text-4xl font-bold sm:text-5xl">Terms of Service</h1>
 
-        <p>By using the {site.name} website, you agree to these terms. This website describes teaching partnerships, learning modules and the Prodathon campus buildathon format.</p>
+        <p>By using the {site.name} website, you agree to these terms. This website describes training partnerships, bootcamps and the Prodathon campus hackathon.</p>
 
         <h2>Earlier Prodathon events</h2>
         <ul>

@@ -15,8 +15,8 @@ export type Workshop = {
   project: string; // what you walk away having built
   published: boolean;
   instructor?: Instructor; // hidden on the page until a name is set
-  curriculumUnit?: "Week" | "Session";
-  agenda?: AgendaItem[]; // session-by-session curriculum, rendered as an accordion
+  curriculumUnit?: "Week" | "Session" | "Topic";
+  agenda?: AgendaItem[]; // bootcamp topics, rendered as an accordion
   sessions?: Session[]; // concrete dates; when empty, `schedule` text is shown instead
   tools?: string[]; // tools/stack chips, e.g. "Python", "OpenAI API"
   highlights?: { value: string; label: string }[]; // stats strip under the hero, e.g. { "16", "weeks" }

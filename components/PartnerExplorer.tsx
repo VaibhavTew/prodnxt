@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { AUDIENCES, type Audience } from "@/lib/partners";
 import type { Workshop } from "@/lib/types";
 
-type ModuleSummary = Pick<Workshop, "slug" | "title" | "duration" | "learn">;
+type BootcampSummary = Pick<Workshop, "slug" | "title" | "duration" | "learn">;
 
 const ORDER: Audience[] = ["college", "company"];
 
@@ -28,10 +28,10 @@ function OfferingIcon({ id }: { id: string }) {
   );
 }
 
-export default function PartnerExplorer({ email, partnerColleges, modules }: {
+export default function PartnerExplorer({ email, partnerColleges, bootcamps }: {
   email: string;
   partnerColleges: string[];
-  modules: ModuleSummary[];
+  bootcamps: BootcampSummary[];
 }) {
   const [audience, setAudience] = useState<Audience>("college");
   const [offeringId, setOfferingId] = useState("");
@@ -98,8 +98,8 @@ export default function PartnerExplorer({ email, partnerColleges, modules }: {
                 <h2 className="h-section">{info.title}</h2>
                 <p className="mt-3 max-w-xl leading-relaxed text-muted">{info.description}</p>
               </div>
-              {isCollege && modules.length > 0 && (
-                <a href="#modules-covered" className="btn-ghost">See modules covered</a>
+              {isCollege && bootcamps.length > 0 && (
+                <a href="#modules-covered" className="btn-ghost">See campus bootcamps</a>
               )}
             </div>
 
@@ -115,7 +115,7 @@ export default function PartnerExplorer({ email, partnerColleges, modules }: {
               ))}
             </div>
 
-            {isCollege && modules.length > 0 && <CampusModules modules={modules} />}
+            {isCollege && bootcamps.length > 0 && <CampusBootcamps bootcamps={bootcamps} />}
             {isCollege && <SampleCertificate />}
           </div>
         </div>
@@ -145,7 +145,7 @@ function SampleCertificate() {
       <div>
         <h3 id="sample-certificate-title" className="h-section">Certificate of completion</h3>
         <p className="mt-3 max-w-md leading-relaxed text-muted">
-          Students who complete the program receive a certificate featuring ProdNxt Academy and their college name.
+          Students who complete a bootcamp receive a certificate featuring ProdNxt Academy and their college name.
         </p>
         <a href={image} target="_blank" rel="noopener noreferrer" className="btn-ghost mt-5">
           View sample certificate<span className="sr-only"> (opens in a new tab)</span>
@@ -164,18 +164,18 @@ function SampleCertificate() {
   );
 }
 
-function CampusModules({ modules }: { modules: ModuleSummary[] }) {
+function CampusBootcamps({ bootcamps }: { bootcamps: BootcampSummary[] }) {
   return (
-    <section id="modules-covered" aria-labelledby="modules-covered-title" className="mt-10 rounded-[2rem] border border-[#dcd3fb] bg-[#f4f0ff] px-5 py-7 sm:mt-14 sm:p-8 lg:p-10">
+    <section id="modules-covered" aria-labelledby="campus-bootcamps-title" className="mt-10 rounded-[2rem] border border-[#dcd3fb] bg-[#f4f0ff] px-5 py-7 sm:mt-14 sm:p-8 lg:p-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h3 id="modules-covered-title" className="h-section">Modules covered</h3>
-          <p className="mt-3 max-w-2xl leading-relaxed text-muted">Choose the topics and format that fit your cohort and academic calendar.</p>
+          <h3 id="campus-bootcamps-title" className="h-section">Campus bootcamps</h3>
+          <p className="mt-3 max-w-2xl leading-relaxed text-muted">Explore what students can learn and choose topics for your bootcamp.</p>
         </div>
-        <Link href="/workshops" className="btn-ghost">View all modules</Link>
+        <Link href="/workshops" className="btn-ghost">View all bootcamps</Link>
       </div>
       <ul className="mt-6 grid gap-4 md:grid-cols-2">
-        {modules.map((workshop) => (
+        {bootcamps.map((workshop) => (
           <li key={workshop.slug} className="flex flex-col rounded-2xl border border-line bg-ink-800 p-5 sm:p-6">
             <h4 className="text-xl font-bold">{workshop.title}</h4>
             {workshop.duration && <p className="mt-1 text-sm font-medium text-accent-deep">{workshop.duration}</p>}
@@ -185,7 +185,7 @@ function CampusModules({ modules }: { modules: ModuleSummary[] }) {
               </ul>
             )}
             <Link href={"/workshops/" + workshop.slug} className="mt-auto inline-flex min-h-11 items-center self-start rounded-md text-sm font-semibold text-accent hover:underline">
-              View curriculum<span className="sr-only"> for {workshop.title}</span>
+              View bootcamp<span className="sr-only"> for {workshop.title}</span>
             </Link>
           </li>
         ))}

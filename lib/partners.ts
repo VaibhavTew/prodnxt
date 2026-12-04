@@ -14,18 +14,18 @@ export type AudienceInfo = {
 export const AUDIENCES: Record<Audience, AudienceInfo> = {
   college: {
     label: "Colleges & universities",
-    title: "Help students put their skills to work.",
-    description: "Complement your curriculum with live Product Management and AI teaching, academic support and preparation for campus placements.",
+    title: "Host a bootcamp for your students.",
+    description: "Set aside a few days for hands-on learning. We’ll plan the topics around your students’ needs and find dates that fit your academic calendar.",
     offerings: [
       {
         id: "future-ready-skills",
-        title: "Product & AI teaching modules",
-        description: "Teach product discovery, analytics and applied AI through guided labs that fit your academic calendar.",
+        title: "Product & AI bootcamps",
+        description: "Students practise product discovery, analytics or applied AI through guided labs and practical projects.",
       },
       {
         id: "product-development",
-        title: "Capstones and buildathons",
-        description: "Take student teams from a real problem to a working prototype, with instructor feedback at demo time.",
+        title: "Prodathon campus hackathon",
+        description: "Student teams build AI agents and pitch their solutions to a panel of judges.",
       },
       {
         id: "placement-readiness",

@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { workshops } = await getContent();
   const workshop = workshops.find((item) => item.published && item.slug === slug);
-  if (!workshop) return { title: "Module unavailable" };
+  if (!workshop) return { title: "Bootcamp unavailable" };
   return { title: workshop.title, description: workshop.tagline };
 }
 
@@ -35,13 +35,13 @@ export default async function WorkshopDetail({ params }: Props) {
       <section className="marketing-hero border-b border-line">
         <div className="container grid items-start gap-8 py-12 sm:py-16 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
           <div>
-            <Link href="/workshops" className="text-sm font-semibold text-accent hover:underline">All teaching modules</Link>
+            <Link href="/workshops" className="text-sm font-semibold text-accent hover:underline">All bootcamps</Link>
             <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-[1.06] tracking-[-.045em] sm:text-6xl">{workshop.title}</h1>
             <p className="mt-5 font-display text-xl font-semibold text-accent sm:text-2xl">{workshop.tagline}</p>
             <p className="lead mt-4 max-w-2xl">{workshop.description}</p>
           </div>
           <aside className="card p-6 sm:p-8">
-            <h2 className="text-2xl font-bold">Plan this module for your cohort</h2>
+            <h2 className="text-2xl font-bold">Plan this bootcamp for your cohort</h2>
             <dl className="mt-4 divide-y divide-line text-sm">
               <div className="py-3"><dt className="font-semibold">Typical duration</dt><dd className="mt-1 text-muted">{workshop.duration}</dd></div>
               <div className="py-3"><dt className="font-semibold">Level</dt><dd className="mt-1 text-muted">{workshop.level}</dd></div>
@@ -50,7 +50,7 @@ export default async function WorkshopDetail({ params }: Props) {
                 <div className="py-3"><dt className="font-semibold">Scheduling</dt><dd className="mt-1 text-muted">{workshop.schedule}</dd></div>
               )}
             </dl>
-            <Link href="/colleges#partner" className="btn-primary mt-5 w-full">Discuss this module</Link>
+            <Link href="/colleges#partner" className="btn-primary mt-5 w-full">Discuss this bootcamp</Link>
           </aside>
         </div>
       </section>
@@ -94,8 +94,8 @@ export default async function WorkshopDetail({ params }: Props) {
         <section className="section border-y border-line bg-ink-800" id="agenda">
           <div className="container grid items-start gap-8 lg:grid-cols-[1fr_2fr] lg:gap-14">
             <div>
-              <h2 className="marketing-heading">Curriculum</h2>
-              <p className="lead mt-4">Open a topic to see the exercises and skills it covers.</p>
+              <h2 className="marketing-heading">Bootcamp topics</h2>
+              <p className="lead mt-4">We’ll use these topics to plan an agenda that fits your cohort and the time available.</p>
             </div>
             <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-ink">
               {agenda.map((item, index) => (
@@ -173,7 +173,7 @@ export default async function WorkshopDetail({ params }: Props) {
       {others.length > 0 && (
         <section className="section border-b border-line">
           <div className="container">
-            <h2 className="marketing-heading">More teaching modules</h2>
+            <h2 className="marketing-heading">More bootcamps</h2>
             <div className="mt-8 grid gap-5 md:grid-cols-2">
               {others.map((item) => <ModuleTile key={item.slug} w={item} />)}
             </div>

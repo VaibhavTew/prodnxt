@@ -13,13 +13,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "ProdNxt Academy | Product & AI Training Partnerships", template: "%s · ProdNxt Academy" },
   description:
-    "ProdNxt Academy partners with universities and organisations to teach Product Management and AI through live modules, practical labs and applied projects.",
-  keywords: ["university teaching partnerships", "employee upskilling", "AI training", "product management training", "ProdNxt Academy"],
+    "ProdNxt Academy runs standalone Product Management and Applied AI bootcamps for colleges and universities, and hands-on training for employees.",
+  keywords: ["college bootcamps", "employee upskilling", "AI training", "product management training", "ProdNxt Academy"],
   openGraph: {
     type: "website",
     siteName: "ProdNxt Academy",
     title: "ProdNxt Academy | Product & AI Training Partnerships",
-    description: "Instructor-led Product Management and AI training for university cohorts and employees.",
+    description: "Instructor-led Product Management and Applied AI bootcamps for colleges, plus practical training for workplace teams.",
   },
   twitter: { card: "summary_large_image" },
 };

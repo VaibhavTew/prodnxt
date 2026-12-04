@@ -23,7 +23,7 @@ export default async function EnrollSuccess({ searchParams }: { searchParams: Pr
           <p className="lead mt-4">If you made a payment and haven&apos;t received a confirmation email, contact us with your payment reference.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/contact" className="btn-primary">Contact us</Link>
-            <Link href="/workshops" className="btn-ghost">Browse programs</Link>
+            <Link href="/workshops" className="btn-ghost">Browse bootcamps</Link>
           </div>
         </div>
       </section>

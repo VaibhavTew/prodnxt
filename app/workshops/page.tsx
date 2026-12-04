@@ -5,29 +5,29 @@ import { PageHero } from "@/components/ui";
 import { getContent } from "@/lib/store";
 
 export const metadata: Metadata = {
-  title: "Teaching Modules",
-  description: "Instructor-led Product Management and applied AI curricula for university cohorts and employee training.",
+  title: "Bootcamps",
+  description: "Short, instructor-led bootcamps in Product Management and Applied AI for colleges, universities and workplace teams.",
 };
 
 export default async function WorkshopsPage() {
   const { workshops } = await getContent();
-  const modules = workshops.filter((workshop) => workshop.published);
+  const bootcamps = workshops.filter((workshop) => workshop.published);
 
   return (
     <>
       <PageHero
-        eyebrow="Teaching modules"
-        title={<>Product and AI skills <span className="text-accent">your learners can apply.</span></>}
-        sub="Choose a complete program or work with us to select sessions for your students or employees."
+        eyebrow="Live, instructor-led training"
+        title={<>Product Management <span className="text-accent">and AI bootcamps.</span></>}
+        sub="Choose the topics your students or employees need. We’ll teach them in a standalone bootcamp with guided exercises and a practical project."
       />
       <section className="section">
         <div className="container">
-          {modules.length > 0 ? (
+          {bootcamps.length > 0 ? (
             <div className="grid gap-5 md:grid-cols-2">
-              {modules.map((workshop) => <ModuleTile key={workshop.slug} w={workshop} />)}
+              {bootcamps.map((workshop) => <ModuleTile key={workshop.slug} w={workshop} />)}
             </div>
           ) : (
-            <p className="lead">Contact us to discuss the modules available for your cohort.</p>
+            <p className="lead">Contact us to discuss the bootcamps available for your cohort.</p>
           )}
         </div>
       </section>

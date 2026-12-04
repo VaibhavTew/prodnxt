@@ -7,7 +7,7 @@ import Logo from "./Logo";
 
 const nav = [
   { href: "/colleges", label: "Partnerships" },
-  { href: "/workshops", label: "Teaching modules" },
+  { href: "/workshops", label: "Bootcamps" },
   { href: "/buildathon", label: "Prodathon" },
   { href: "/about", label: "About" },
 ];

@@ -16,7 +16,7 @@ export default function ModuleTile({ w }: { w: Workshop }) {
           </Link>
         </h3>
         <p className="mb-5 mt-3 leading-relaxed text-muted">{w.tagline}</p>
-        <span className="mt-auto text-sm font-semibold text-accent group-hover:underline" aria-hidden>View curriculum</span>
+        <span className="mt-auto text-sm font-semibold text-accent group-hover:underline" aria-hidden>View bootcamp</span>
       </div>
     </article>
   );
