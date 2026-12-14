@@ -3,7 +3,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import { randomUUID } from "crypto";
 import { cache } from "react";
-import { defaultContent } from "./defaults";
+import { defaultContent, vaibhavPortrait } from "./defaults";
 import type { Content, Enrollment, Lead, PartnerEnquiry } from "./types";
 
 // Stores editable site content, partnership enquiries and historical records.
@@ -67,7 +67,10 @@ export const getContent = cache(async (): Promise<Content> => {
     rules: event.rules.map(buildathonWording),
     faq: event.faq.map(({ q, a }) => ({ q: buildathonWording(q), a: buildathonWording(a) })),
   } : defaultContent.hackathon;
-  return { ...defaultContent, ...saved, site, hackathon };
+  const team = saved.team?.map((member) => member.image === "/team/founder.png"
+    ? { ...member, image: vaibhavPortrait }
+    : member) ?? defaultContent.team;
+  return { ...defaultContent, ...saved, site, hackathon, team };
 });
 
 export async function saveContent(content: Content): Promise<void> {

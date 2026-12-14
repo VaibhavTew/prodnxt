@@ -1,5 +1,7 @@
 import type { Content } from "./types";
 
+export const vaibhavPortrait = "/team/vaibhav-portrait.webp";
+
 // Seed content. On first run this is used as-is; once you save from /admin,
 // data/content.json takes over. Replace placeholder copy, logos and team before launch.
 export const defaultContent: Content = {
@@ -164,8 +166,8 @@ export const defaultContent: Content = {
       ],
       education: "PGDM",
       highlights: ["AI product strategy", "AI portfolio management", "Roadmapping & delivery", "Analytics-driven decisions"],
-      bio: "AI product manager focused on building and managing AI product portfolios, from discovery and prioritisation to roadmaps and delivery. At ProdNxt Academy, he leads product strategy and helps learners turn AI ideas into practical projects with clear outcomes.",
-      image: "/team/founder.png",
+      bio: "Leads product strategy and helps learners turn AI ideas into practical projects with clear outcomes.",
+      image: vaibhavPortrait,
     },
     {
       name: "Ayush",
@@ -180,7 +182,7 @@ export const defaultContent: Content = {
         { name: "dunnhumby", logo: "/logos/companies/dunnhumby.svg" },
       ],
       highlights: ["Software architecture", "AI engineering", "Engineering leadership", "Scalable systems"],
-      bio: "Software lead focused on building and scaling software across global technology companies. Leads the platform and hands-on AI engineering at ProdNxt Academy.",
+      bio: "Leads the ProdNxt platform and hands-on AI engineering training.",
       image: "/team/cofounder.jpg",
     },
   ],
